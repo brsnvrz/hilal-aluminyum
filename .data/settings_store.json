@@ -1,0 +1,128 @@
+{
+  "emails": [
+    {
+      "id": 1,
+      "email": "nevruzbaris@gmail.com",
+      "created_at": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 1794842049094,
+      "email": "16cemtr16@gmail.com",
+      "created_at": "2026-11-16T15:14:09.094Z"
+    }
+  ],
+  "whatsapp": [
+    {
+      "id": 1,
+      "phone": "905512135718",
+      "label": "Hat 1",
+      "available": false,
+      "click_count": 0,
+      "created_at": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "scores": [
+    {
+      "id": 1,
+      "role": "corporate_communications",
+      "role_name": "Kurumsal İletişim",
+      "action_key": "post_create",
+      "action_label": "Haber / Bülten Taslağı Oluşturma",
+      "description": "Yeni haber veya basın bülteni taslağı açma",
+      "score": 1,
+      "updated_at": "2026-11-16T17:50:48.641Z"
+    },
+    {
+      "id": 2,
+      "role": "corporate_communications",
+      "role_name": "Kurumsal İletişim",
+      "action_key": "post_publish",
+      "action_label": "Haber / Basın Bülteni Yayına Alma",
+      "description": "Web sitesinde haberi doğrudan canlıya alma",
+      "score": 3,
+      "updated_at": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "role": "corporate_communications",
+      "role_name": "Kurumsal İletişim",
+      "action_key": "post_delete",
+      "action_label": "Haber / Basın Bülteni Silme",
+      "description": "Sistemden mevcut bir haberi kalıcı silme",
+      "score": 5,
+      "updated_at": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "role": "marketing_content",
+      "role_name": "Pazarlama & İçerik",
+      "action_key": "post_create",
+      "action_label": "Blog / Makale Taslağı Oluşturma",
+      "description": "Yeni blog veya rehber taslağı yazma",
+      "score": 1,
+      "updated_at": "2026-11-16T17:53:11.457Z"
+    },
+    {
+      "id": 5,
+      "role": "marketing_content",
+      "role_name": "Pazarlama & İçerik",
+      "action_key": "post_publish",
+      "action_label": "Blog Yazısını Doğrudan Yayına Alma",
+      "description": "Blog yazısını doğrudan canlıya alma",
+      "score": 3,
+      "updated_at": "2026-11-16T17:52:47.507Z"
+    },
+    {
+      "id": 6,
+      "role": "marketing_content",
+      "role_name": "Pazarlama & İçerik",
+      "action_key": "post_delete",
+      "action_label": "Blog / İçerik Silme",
+      "description": "İçerik yönetiminden bir makaleyi silme",
+      "score": 4,
+      "updated_at": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "role": "hr_manager",
+      "role_name": "İnsan Kaynakları",
+      "action_key": "job_manage",
+      "action_label": "İş İlanı Açma / Güncelleme",
+      "description": "Kariyer sayfasında yeni pozisyon açma veya bilgileri güncelleme",
+      "score": 2,
+      "updated_at": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "role": "hr_manager",
+      "role_name": "İnsan Kaynakları",
+      "action_key": "job_delete",
+      "action_label": "Açık İş İlanını Silme",
+      "description": "Kariyer pozisyonunu kalıcı olarak sistemden silme",
+      "score": 4,
+      "updated_at": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "role": "hr_manager",
+      "role_name": "İnsan Kaynakları",
+      "action_key": "application_status",
+      "action_label": "Başvuru Durumu Değiştirme",
+      "description": "Adayı mülakata alma, olumlu veya olumsuz değerlendirme",
+      "score": 2,
+      "updated_at": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 10,
+      "role": "hr_manager",
+      "role_name": "İnsan Kaynakları",
+      "action_key": "application_delete",
+      "action_label": "Aday Başvuru Kaydını Silme",
+      "description": "İş başvurusunu ve CV özetini sistemden silme",
+      "score": 5,
+      "updated_at": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "pending_approvals": [],
+  "notifications": []
+}
