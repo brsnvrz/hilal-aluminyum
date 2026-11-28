@@ -12,31 +12,34 @@ import {
   Calculator,
   BookOpen,
   FileText,
-  Factory,
   Cpu,
   Globe2,
   CheckCircle2,
   Gauge,
-  Sparkles,
   Users2,
-  Building,
-  Trophy,
-  FolderCheck,
-  Grid,
-  Paintbrush,
-  ShieldCheck,
+  Building2,
+  Award,
+  ChevronRight,
+  Phone,
+  Sparkles,
+  Newspaper,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteLayout, COMPANY } from "@/components/site/SiteLayout";
+import {
+  ScrollReveal,
+  AnimatedCounter,
+  HilalOrbEmblem,
+  LiveLmeTickerCard,
+  RalSurfacePreviewer,
+} from "@/components/site/MotionPrimitives";
 import { getSectors, getPosts } from "@/lib/api.functions";
 import { useLanguage } from "@/lib/i18n";
 import hero from "@/assets/hero.jpg";
 import yapiMimariImg from "@/assets/yapi-mimari.jpg";
 import eloksalBoyaImg from "@/assets/eloksal-boya.jpg";
 import cncYalitimImg from "@/assets/cnc-yalitim.jpg";
-import solarSistemImg from "@/assets/solar-sistem.jpg";
 import standartProfilImg from "@/assets/standart-profil.jpg";
-import rayliSistemlerImg from "@/assets/rayli-sistemler.jpg";
 
 const sectorsQ = queryOptions({ queryKey: ["sectors"], queryFn: () => getSectors() });
 const postsQ = queryOptions({ queryKey: ["posts"], queryFn: () => getPosts() });
@@ -59,21 +62,12 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(sectorsQ), context.queryClient.ensureQueryData(postsQ)]),
+  loader: ({ context }) =>
+    Promise.all([context.queryClient.ensureQueryData(sectorsQ), context.queryClient.ensureQueryData(postsQ)]),
   component: Home,
 });
 
-// Hilal Alüminyum Kurumsal Değerler (hilal.com.tr)
-const VALUES = [
-  { icon: BadgeCheck, t: "Kaliteli Ürün Prensibi", d: "Tüm süreçlerde ISO 9001, CE, QUALANOD ve QUALICOAT standartlarına tam uyum." },
-  { icon: Layers, t: "Geniş Ürün Yelpazesi", d: "9.000'den fazla standart, mimari ve projeye özel kalıp seçeneği." },
-  { icon: Smile, t: "Müşteri Memnuniyeti", d: "1986'dan bu yana satış öncesi mühendislik ve satış sonrası güçlü teknik destek." },
-  { icon: Truck, t: "Zamanında Teslimat", d: "Geniş stok kapasitesi ve entegre lojistik ağı ile aksamayan tedarik zinciri." },
-  { icon: MessagesSquare, t: "Ücretsiz Danışmanlık", d: "Teknik çizim, kalıp tasarımı, alaşım ve yüzey işlemi danışmanlığı." },
-  { icon: Warehouse, t: "Geniş Stok Kapasitesi", d: "Kağıthane 9 katlı merkez binamız ve Edirne OSB fabrikamızdaki zengin profil stoku." },
-];
-
-// Pres Hatları ve Kapasite Dağılımı (hilal.com.tr)
+// Pres Hatları ve Kapasite Dağılımı
 const PRESS_CAPACITIES = [
   {
     name: "Pres Hattı 1",
@@ -125,7 +119,7 @@ const PRESS_CAPACITIES = [
   },
 ];
 
-// 6000 Serisi Alaşım Tablosu (Alüminyum + Magnezyum + Silisyum)
+// 6000 Serisi Alaşım Tablosu
 const ALLOY_MATRIX = [
   { temper: "F", desc: "Üretildiği Gibi (Ham Ekstrüzyon)", 6060: true, 6063: true, "6005A": true, 6082: true, 6061: true },
   { temper: "T4", desc: "Çözeltiye Alınmış & Doğal Yaşlandırılmış", 6060: true, 6063: true, "6005A": false, 6082: true, 6061: true },
@@ -200,11 +194,6 @@ function Home() {
       desc: t("fac.extDesc"),
       image: standartProfilImg,
       link: "/profiller",
-      icon: (
-        <svg className="h-6 w-6 text-primary" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zm-12 6h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zm-12 6h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z" />
-        </svg>
-      ),
     },
     {
       title: t("fac.cncTitle"),
@@ -212,13 +201,6 @@ function Home() {
       desc: t("fac.cncDesc"),
       image: cncYalitimImg,
       link: "/teklif-al",
-      icon: (
-        <svg className="h-6 w-6 text-primary" viewBox="0 0 24 24" fill="currentColor">
-          <circle cx="12" cy="5" r="2.5" />
-          <circle cx="12" cy="12" r="2.5" />
-          <circle cx="12" cy="19" r="2.5" />
-        </svg>
-      ),
     },
     {
       title: t("fac.anoTitle"),
@@ -226,11 +208,6 @@ function Home() {
       desc: t("fac.anoDesc"),
       image: eloksalBoyaImg,
       link: "/sertifikalar",
-      icon: (
-        <svg className="h-6 w-6 text-primary" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
-        </svg>
-      ),
     },
     {
       title: t("fac.powTitle"),
@@ -238,11 +215,6 @@ function Home() {
       desc: t("fac.powDesc"),
       image: yapiMimariImg,
       link: "/kataloglar",
-      icon: (
-        <svg className="h-6 w-6 text-primary" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M3 3v18h2V3H3zm6 0v18h2V3H9zm6 0v18h2V3h-2zm6 0v18h2V3h-2z" />
-        </svg>
-      ),
     },
   ];
 
@@ -255,196 +227,319 @@ function Home() {
     { icon: Warehouse, t: t("val.v6t"), d: t("val.v6d") },
   ];
 
-  const quickLinks = [
-    { to: "/kataloglar", icon: BookOpen, t: t("quick.catalogs"), d: t("quick.catalogsSub") },
-    { to: "/hesaplama", icon: Calculator, t: t("quick.calc"), d: t("quick.calcSub") },
-    { to: "/sertifikalar", icon: FileText, t: t("quick.certs"), d: t("quick.certsSub") },
-    { to: "/teklif-al", icon: Users2, t: t("quick.quote"), d: t("quick.quoteSub") },
-  ];
+  const portalCards = [
+    {
+      to: "/teklif-al",
+      icon: Sparkles,
+      title: t("quick.quote"),
+      sub: t("quick.quoteSub"),
+      featured: true,
+    },
+    {
+      to: "/kataloglar",
+      icon: BookOpen,
+      title: t("quick.catalogs"),
+      sub: t("quick.catalogsSub"),
+      featured: false,
+    },
+    {
+      to: "/hesaplama",
+      icon: Calculator,
+      title: t("quick.calc"),
+      sub: t("quick.calcSub"),
+      featured: false,
+    },
+    {
+      to: "/profiller",
+      icon: Layers,
+      title: t("nav.profiller"),
+      sub: "Kutu, L, U, T, Lama & Mimari Seriler",
+      featured: false,
+    },
+    {
+      to: "/sertifikalar",
+      icon: Award,
+      title: t("quick.certs"),
+      sub: t("quick.certsSub"),
+      featured: false,
+    },
+    {
+      to: "/iletisim",
+      icon: Building2,
+      title: t("nav.iletisim"),
+      sub: "Kağıthane Merkez & Edirne OSB",
+      featured: false,
+    },
+  ] as const;
 
   return (
     <SiteLayout>
-      {/* ─── 1. HERO BÖLÜMÜ (LITE & KURUMSAL) ─────────────────────────────────── */}
-      <section className="container-x grid items-center gap-10 py-12 md:py-18 lg:grid-cols-[1.1fr_1fr]">
-        <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3.5 py-1 text-xs font-semibold text-slate-800 border border-slate-200">
-            <span className="flex h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-            <span>{t("hero.badge")}</span>
-          </div>
+      {/* ─── 1. APP-MATCHED DEEP FOREST GREEN HERO BANNER ─────────────────────── */}
+      <section className="container-x pt-6 pb-6">
+        <div className="relative overflow-hidden rounded-[28px] bg-forest-gradient text-white shadow-[0_24px_60px_-20px_rgba(0,56,30,0.58)] border border-[#0E7D4A]/45">
+          {/* Blueprint grid + glowing ambient accents */}
+          <div className="pointer-events-none absolute inset-0 bg-blueprint-grid opacity-30" />
+          <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#F5C400]/16 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-[#10B981]/20 blur-3xl" />
 
-          <h1 className="text-4xl font-extrabold leading-[1.08] text-slate-900 sm:text-5xl md:text-6xl tracking-tight">
-            {t("hero.title1")} <span className="text-primary">{t("hero.title2")}</span>
-          </h1>
+          <div className="relative z-10 grid items-center gap-10 p-7 sm:p-10 lg:grid-cols-[1.2fr_0.95fr] lg:p-12">
+            {/* Left Content */}
+            <div className="space-y-6">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#F5C400] px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#00381E] shadow-gold">
+                <span className="flex h-2 w-2 rounded-full bg-[#005A32] animate-pulse" />
+                <span>{t("hero.badge")}</span>
+              </div>
 
-          <p className="max-w-xl text-base sm:text-lg text-slate-600 leading-relaxed">
-            {t("hero.subtitle")}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Button asChild size="lg" className="shadow-sm hover:shadow-md transition-all font-semibold">
-              <Link to="/teklif-al">
-                {t("hero.getQuote")} <ArrowRight className="ml-1.5 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="border-slate-300 text-slate-800 bg-white hover:bg-slate-50">
-              <Link to="/kataloglar">
-                <FileText className="mr-1.5 h-4 w-4 text-primary" /> {t("hero.browseCatalogs")}
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="ghost" className="text-slate-700 hover:text-primary">
-              <a href={COMPANY.phoneHref}>
-                {t("hero.callNow")}
-              </a>
-            </Button>
-          </div>
-
-          <div className="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 text-xs text-slate-600">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
-              <span>QUALANOD Eloksal</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
-              <span>QUALICOAT Toz Boya</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
-              <span>ISO 9001 / CE Onaylı</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative">
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
-            <img
-              src={hero}
-              alt="Hilal Alüminyum Ekstrüzyon ve Profil Stokları"
-              width={1920}
-              height={1088}
-              className="aspect-[4/3] sm:aspect-[5/4] w-full object-cover transition-transform duration-700 hover:scale-105"
-            />
-            <div className="border-t border-slate-100 bg-white p-5">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-mono font-bold uppercase tracking-wider text-primary">Kağıthane & Edirne OSB Tesisleri</p>
-                  <p className="font-bold text-slate-900 text-base mt-0.5">80.000 m² Açık · 30.000 m² Kapalı Tesis</p>
-                </div>
-                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
-                  {t("mfg.countriesLabel")}
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-black leading-[1.06] tracking-tight text-white">
+                {t("hero.title1")}{" "}
+                <span className="text-[#F5C400] drop-shadow-[0_2px_18px_rgba(245,196,0,0.3)]">
+                  {t("hero.title2")}
                 </span>
+              </h1>
+
+              <p className="max-w-xl text-sm sm:text-base lg:text-lg text-[#CBE6D7] leading-relaxed">
+                {t("hero.subtitle")}
+              </p>
+
+              {/* App-Style Action Buttons */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Button
+                  asChild
+                  size="lg"
+                  className="sheen-hover rounded-2xl bg-gold-gradient text-[#00381E] hover:brightness-105 font-extrabold h-12 px-6 shadow-gold border-0 transition-transform active:scale-95"
+                >
+                  <Link to="/hesaplama">
+                    <Calculator className="mr-2 h-4.5 w-4.5 stroke-[2.5]" />
+                    Ağırlık &amp; Boy Hesapla
+                  </Link>
+                </Button>
+
+                <Button
+                  asChild
+                  size="lg"
+                  className="rounded-2xl bg-white/12 text-white hover:bg-white/20 border border-white/20 backdrop-blur font-bold h-12 px-5 transition-all"
+                >
+                  <Link to="/kataloglar">
+                    <FileText className="mr-2 h-4 w-4 text-[#F5C400]" />
+                    {t("hero.browseCatalogs")}
+                  </Link>
+                </Button>
+
+                <Button
+                  asChild
+                  size="lg"
+                  className="rounded-2xl bg-white/12 text-white hover:bg-white/20 border border-white/20 backdrop-blur font-bold h-12 px-5 transition-all"
+                >
+                  <Link to="/teklif-al">
+                    {t("hero.getQuote")} <ArrowRight className="ml-1.5 h-4 w-4 text-[#F5C400]" />
+                  </Link>
+                </Button>
+              </div>
+
+              {/* Quality Trust Pills */}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 border-t border-white/12 text-xs font-semibold text-[#B9DFC9]">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#F5C400] shrink-0" />
+                  QUALANOD Eloksal
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#F5C400] shrink-0" />
+                  QUALICOAT Toz Boya
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#F5C400] shrink-0" />
+                  ISO 9001 / CE Onaylı
+                </span>
+              </div>
+            </div>
+
+            {/* Right Visual: Glowing Hilal Gold Orb + Facility Showcase Card */}
+            <div className="relative flex flex-col items-center gap-5">
+              {/* Glowing Emblem floating above on desktop */}
+              <div className="relative w-full overflow-hidden rounded-3xl border border-white/20 bg-[#002D18]/65 shadow-2xl backdrop-blur">
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <img
+                    src={hero}
+                    alt="Hilal Alüminyum Ekstrüzyon ve Profil Stokları"
+                    width={1920}
+                    height={1088}
+                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#002E19]/90 via-[#002E19]/25 to-transparent" />
+
+                  {/* Floating Golden Hilal Emblem inside visual corner */}
+                  <div className="absolute top-3 right-3 animate-hilal-float">
+                    <HilalOrbEmblem size="sm" />
+                  </div>
+
+                  <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3">
+                    <div>
+                      <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#F5C400]">
+                        Kağıthane &amp; Edirne OSB Tesisleri
+                      </p>
+                      <p className="font-display text-sm sm:text-base font-extrabold text-white mt-0.5">
+                        80.000 m² Açık · 30.000 m² Kapalı Tesis
+                      </p>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-[#F5C400] px-3 py-1 text-[11px] font-extrabold text-[#00381E] shadow">
+                      {t("mfg.countriesLabel")}
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ─── 2. HIZLI ERİŞİM KISAYOLLARI (LITE) ──────────────────────────────── */}
-      <section className="border-y border-slate-200 bg-slate-50/70">
-        <div className="container-x grid grid-cols-2 md:grid-cols-4">
-          {quickLinks.map((item) => (
-            <Link
-              key={item.t}
-              to={item.to}
-              className="group border-r border-slate-200 p-5 last:border-r-0 hover:bg-white transition-all"
-            >
-              <div className="flex items-center gap-2.5">
-                <item.icon className="h-5 w-5 text-primary group-hover:scale-110 transition-transform" />
-                <span className="font-bold text-sm text-slate-900">{item.t}</span>
+      {/* ─── 2. ANLIK ALÜMİNYUM BORSASI (LME) & DÖVİZ KARTI ──────────────────── */}
+      <section className="container-x pb-8">
+        <ScrollReveal direction="up">
+          <LiveLmeTickerCard />
+        </ScrollReveal>
+      </section>
+
+      {/* ─── 3. KURUMSAL KPI KARTLARI (MOBILE APP STAT ROW) ───────────────────── */}
+      <section className="container-x pb-12">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <ScrollReveal delay={0}>
+            <div className="hilal-card p-5 flex items-center gap-4 h-full">
+              <div className="grid h-13 w-13 shrink-0 place-items-center rounded-2xl bg-[#EAF4EE] text-[#005A32]">
+                <Award className="h-6 w-6" />
               </div>
-              <p className="text-xs text-slate-500 mt-1 ml-7">{item.d}</p>
+              <div>
+                <p className="font-display text-2xl sm:text-3xl font-black text-[#0D2218]">
+                  <AnimatedCounter end={40} suffix="+" />
+                </p>
+                <p className="text-xs font-semibold text-[#546B5E] mt-0.5">Yıllık Tecrübe</p>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={70}>
+            <div className="hilal-card-gold p-5 flex items-center gap-4 h-full">
+              <div className="grid h-13 w-13 shrink-0 place-items-center rounded-2xl bg-[#F5C400] text-[#00381E] shadow-sm">
+                <Globe2 className="h-6 w-6" />
+              </div>
+              <div>
+                <p className="font-display text-2xl sm:text-3xl font-black text-[#0D2218]">
+                  <AnimatedCounter end={59} suffix="+" />
+                </p>
+                <p className="text-xs font-semibold text-[#546B5E] mt-0.5">{t("mfg.countries")}</p>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={140}>
+            <div className="hilal-card p-5 flex items-center gap-4 h-full">
+              <div className="grid h-13 w-13 shrink-0 place-items-center rounded-2xl bg-[#EAF4EE] text-[#005A32]">
+                <Layers className="h-6 w-6" />
+              </div>
+              <div>
+                <p className="font-display text-2xl sm:text-3xl font-black text-[#0D2218]">
+                  <AnimatedCounter end={9000} suffix="+" />
+                </p>
+                <p className="text-xs font-semibold text-[#546B5E] mt-0.5">{t("mfg.profilesLabel")}</p>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={210}>
+            <div className="hilal-card-gold p-5 flex items-center gap-4 h-full">
+              <div className="grid h-13 w-13 shrink-0 place-items-center rounded-2xl bg-[#F5C400] text-[#00381E] shadow-sm">
+                <Users2 className="h-6 w-6" />
+              </div>
+              <div>
+                <p className="font-display text-2xl sm:text-3xl font-black text-[#0D2218]">
+                  <AnimatedCounter end={250} suffix="+" />
+                </p>
+                <p className="text-xs font-semibold text-[#546B5E] mt-0.5">{t("mfg.employeesLabel")}</p>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ─── 4. HIZLI ERİŞİM PORTALI (APP PORTAL GRID) ───────────────────────── */}
+      <section className="container-x pb-14">
+        <ScrollReveal>
+          <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
+            <div>
+              <p className="eyebrow">hilal.com.tr Dijital Portal</p>
+              <h2 className="mt-1 font-display text-2xl sm:text-3xl font-black text-[#0D2218]">
+                Hızlı Erişim Portalı
+              </h2>
+            </div>
+            <Link
+              to="/profiller"
+              className="inline-flex items-center gap-1 text-sm font-bold text-[#005A32] hover:underline"
+            >
+              Tüm Sistemler <ChevronRight className="h-4 w-4" />
             </Link>
+          </div>
+        </ScrollReveal>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {portalCards.map((item, idx) => (
+            <ScrollReveal key={item.to} delay={idx * 55}>
+              <Link
+                to={item.to}
+                className={
+                  item.featured
+                    ? "sheen-hover group flex items-center gap-4 rounded-2xl bg-gold-gradient p-5 text-[#00381E] shadow-gold transition-all hover:-translate-y-1"
+                    : "hilal-card group flex items-center gap-4 p-5"
+                }
+              >
+                <span
+                  className={
+                    item.featured
+                      ? "grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#00381E] text-[#F5C400] shadow"
+                      : "grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#EAF4EE] text-[#005A32] group-hover:bg-[#005A32] group-hover:text-[#F5C400] transition-colors"
+                  }
+                >
+                  <item.icon className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-base font-extrabold truncate">{item.title}</p>
+                  <p
+                    className={
+                      item.featured
+                        ? "text-xs font-medium text-[#00381E]/80 truncate mt-0.5"
+                        : "text-xs text-[#546B5E] truncate mt-0.5"
+                    }
+                  >
+                    {item.sub}
+                  </p>
+                </div>
+                <ChevronRight
+                  className={
+                    item.featured
+                      ? "h-5 w-5 shrink-0 text-[#00381E] group-hover:translate-x-1 transition-transform"
+                      : "h-5 w-5 shrink-0 text-[#86A193] group-hover:text-[#005A32] group-hover:translate-x-1 transition-all"
+                  }
+                />
+              </Link>
+            </ScrollReveal>
           ))}
         </div>
       </section>
 
-      {/* ─── 3. MANUFACTURE & KURUMSAL GÜÇ (Fotoğraf 2 İlhamı) ────────────────── */}
-      <section className="py-14 bg-white border-b border-slate-200">
+      {/* ─── 5. İNTERAKTİF RAL, ELOKSAL & AHŞAP DESEN KARTELASI ──────────────── */}
+      <section className="py-14 bg-white border-y border-[#DCE7E0]">
         <div className="container-x">
-          <div className="text-center max-w-2xl mx-auto space-y-2 mb-10">
-            <p className="text-xs font-mono font-bold uppercase tracking-widest text-primary">
-              {t("mfg.title")}
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              {t("mfg.subtitle")}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 rounded-2xl bg-slate-50 border border-slate-200 p-8 sm:p-10 shadow-2xs divide-y md:divide-y-0 md:divide-x divide-slate-200">
-            {/* Stat 1: Profile Types 9000+ */}
-            <div className="flex flex-col items-center text-center p-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white border border-slate-200 shadow-2xs mb-4 text-slate-800">
-                <svg className="h-8 w-8 text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 2a10 10 0 1 0 10 10" />
-                  <path d="M12 6a6 6 0 1 0 6 6" />
-                  <path d="M12 10a2 2 0 1 0 2 2" />
-                  <path d="M12 2v4" />
-                  <path d="M12 18v4" />
-                  <path d="M6 12H2" />
-                  <path d="M22 12h-4" />
-                </svg>
-              </div>
-              <p className="font-display text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
-                {t("mfg.profiles")}
-              </p>
-              <p className="mt-1 font-bold text-sm text-slate-800">{t("mfg.profilesLabel")}</p>
-              <p className="text-xs text-slate-500 mt-1 max-w-xs">
-                {t("mfg.profilesSub")}
-              </p>
-            </div>
-
-            {/* Stat 2: Employees 250+ (Kadın ve Erkek Logolu) */}
-            <div className="flex flex-col items-center text-center p-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white border border-slate-200 shadow-2xs mb-4 text-slate-800">
-                <div className="flex items-center justify-center -space-x-1.5">
-                  <svg className="h-8 w-8 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="7" r="3.5" />
-                    <path d="M6 21v-2.5a5.5 5.5 0 0 1 11 0V21" />
-                    <path d="M8.5 11.5c1 1.5 2 2 3.5 2s2.5-.5 3.5-2" />
-                  </svg>
-                  <svg className="h-8 w-8 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="7" r="3.5" />
-                    <path d="M5 21v-2a6 6 0 0 1 12 0v2" />
-                  </svg>
-                </div>
-              </div>
-              <p className="font-display text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
-                {t("mfg.employees")}
-              </p>
-              <p className="mt-1 font-bold text-sm text-slate-800">{t("mfg.employeesLabel")}</p>
-              <p className="text-xs text-slate-500 mt-1 max-w-xs">
-                {t("mfg.employeesSub")}
-              </p>
-            </div>
-
-            {/* Stat 3: 59 Countries in 5 Continents */}
-            <div className="flex flex-col items-center text-center p-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white border border-slate-200 shadow-2xs mb-4 text-slate-800">
-                <svg className="h-8 w-8 text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 15l-3.5 2 1-4-3-3 4-.5L12 6l1.5 3.5 4 .5-3 3 1 4z" />
-                  <path d="M4.5 9.5c-.8 2.5-.3 5.3 1.5 7.5" />
-                  <path d="M19.5 9.5c.8 2.5.3 5.3-1.5 7.5" />
-                  <path d="M8 21h8" />
-                </svg>
-              </div>
-              <p className="font-display text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
-                59
-              </p>
-              <p className="mt-1 font-bold text-sm text-slate-800">{t("mfg.countries")}</p>
-              <p className="text-xs text-slate-500 mt-1 max-w-xs">
-                {t("mfg.countriesSub")}
-              </p>
-            </div>
-          </div>
+          <ScrollReveal>
+            <RalSurfacePreviewer />
+          </ScrollReveal>
         </div>
       </section>
 
-      {/* ─── 4. HOW WE DO · EKSTRÜZYON PRES HATLARIMIZ (LITE) ────────────────── */}
-      <section className="py-16 bg-slate-50/60 border-b border-slate-200">
+      {/* ─── 6. EKSTRÜZYON PRES HATLARIMIZ ────────────────────────────────────── */}
+      <section className="py-16 bg-mint-dots border-b border-[#DCE7E0]">
         <div className="container-x">
           <div className="grid gap-10 lg:grid-cols-12 items-center">
-            {/* Sol: Dairesel Görsel */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-72 h-72 sm:w-84 sm:h-84 rounded-full p-2.5 bg-white border-2 border-slate-300 shadow-lg">
+            {/* Sol: Dairesel Görsel + Altın Çerçeve */}
+            <ScrollReveal direction="left" className="lg:col-span-5 flex justify-center">
+              <div className="relative w-72 h-72 sm:w-84 sm:h-84 rounded-full p-2.5 bg-white border-2 border-[#005A32]/25 shadow-2xl">
                 <div className="w-full h-full rounded-full overflow-hidden relative group">
                   <img
                     src={standartProfilImg}
@@ -454,394 +549,438 @@ function Home() {
                       e.currentTarget.src = hero;
                     }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#00381E]/85 via-transparent to-transparent" />
                   <div className="absolute bottom-6 inset-x-0 text-center px-4 text-white">
-                    <p className="text-xs uppercase font-mono tracking-widest text-brand-yellow">Yüksek Basınçlı Ekstrüzyon</p>
-                    <p className="text-base font-bold mt-0.5">Hassas Kalıp Teknolojisi</p>
+                    <p className="text-[11px] uppercase font-mono tracking-widest text-[#F5C400] font-bold">
+                      Yüksek Basınçlı Ekstrüzyon
+                    </p>
+                    <p className="text-base font-extrabold mt-0.5">Hassas Kalıp Teknolojisi</p>
                   </div>
                 </div>
 
-                <div className="absolute -bottom-2 -right-2 rounded-xl bg-white border border-slate-200 px-3.5 py-2 shadow-md">
-                  <p className="text-xs font-mono font-bold text-primary">Yıllık Kapasite</p>
-                  <p className="text-lg font-black text-slate-900">25.000 Ton</p>
+                <div className="absolute -bottom-2 -right-2 rounded-2xl bg-forest-gradient border-2 border-[#F5C400] px-4 py-2.5 shadow-xl text-white">
+                  <p className="text-[10px] font-mono font-bold uppercase text-[#F5C400]">Yıllık Kapasite</p>
+                  <p className="text-lg font-black tabular-nums">
+                    <AnimatedCounter end={25000} suffix=" Ton" />
+                  </p>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
-            {/* Sağ: Bilgi & Pres Hatları */}
-            <div className="lg:col-span-7 space-y-5">
+            {/* Sağ: Pres Hatları Seçici */}
+            <ScrollReveal direction="right" className="lg:col-span-7 space-y-5">
               <div>
-                <p className="text-xs font-mono font-bold uppercase tracking-widest text-primary">
-                  {t("how.title")}
-                </p>
-                <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                <p className="eyebrow">{t("how.title")}</p>
+                <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-black text-[#0D2218]">
                   {t("how.machinery")}
                 </h2>
-                <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-                  {t("how.desc")}
-                </p>
+                <p className="mt-2.5 text-sm text-[#4C6256] leading-relaxed">{t("how.desc")}</p>
               </div>
 
-              {/* Pres Hatları Seçim ve Karşılaştırma */}
-              <div className="space-y-2.5">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                  <Gauge className="h-4 w-4 text-primary" /> {t("how.force")} & Tonaj Dağılımı:
+              <div className="space-y-3">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[#005A32] flex items-center gap-1.5">
+                  <Gauge className="h-4 w-4" /> {t("how.force")} &amp; Tonaj Dağılımı:
                 </p>
 
-                <div className="grid gap-2 sm:grid-cols-2">
+                <div className="grid gap-2.5 sm:grid-cols-2">
                   {PRESS_CAPACITIES.map((press, i) => {
                     const active = activePressIdx === i;
                     return (
-                      <div
+                      <button
                         key={press.name}
+                        type="button"
                         onClick={() => setActivePressIdx(i)}
-                        className={`cursor-pointer rounded-lg p-3 border transition-all ${
+                        className={`text-left cursor-pointer rounded-2xl p-3.5 border transition-all ${
                           active
-                            ? "bg-white border-primary shadow-sm ring-1 ring-primary/20"
-                            : "bg-white/80 border-slate-200 hover:border-slate-300 hover:bg-white"
+                            ? "bg-[#005A32] text-white border-[#005A32] shadow-lg -translate-y-0.5"
+                            : "bg-white border-[#DCE7E0] hover:border-[#005A32]/40 hover:shadow-sm"
                         }`}
                       >
-                        <div className="flex items-center justify-between">
-                          <span className="font-bold text-sm text-slate-900">{press.name}</span>
-                          <span className="rounded bg-primary/10 text-primary px-2 py-0.5 text-xs font-black font-mono">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className={`font-bold text-sm ${active ? "text-white" : "text-[#0D2218]"}`}>
+                            {press.name}
+                          </span>
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-black font-mono ${
+                              active ? "bg-[#F5C400] text-[#00381E]" : "bg-[#EAF4EE] text-[#005A32]"
+                            }`}
+                          >
                             {press.tonnage}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-500 mt-1 line-clamp-1">{press.application}</p>
-                      </div>
+                        <p className={`text-xs mt-1 line-clamp-1 ${active ? "text-[#C7E5D4]" : "text-[#546B5E]"}`}>
+                          {press.application}
+                        </p>
+                      </button>
                     );
                   })}
                 </div>
 
                 {/* Seçili Pres Bilgi Kartı */}
-                <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2 mb-2.5">
-                    <span className="font-bold text-sm text-slate-900">
-                      {PRESS_CAPACITIES[activePressIdx].name} — {PRESS_CAPACITIES[activePressIdx].tonnage} Pres Hattı
-                    </span>
-                    <span className="text-xs bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full font-medium">
-                      Alaşım: {PRESS_CAPACITIES[activePressIdx].alloy}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-                    <div>
-                      <span className="text-slate-500 block">Kütük (Billet) Çapı:</span>
-                      <strong className="text-slate-800 font-semibold">{PRESS_CAPACITIES[activePressIdx].billet}</strong>
+                {(() => {
+                  const activePress = PRESS_CAPACITIES[activePressIdx] ?? PRESS_CAPACITIES[0]!;
+                  return (
+                    <div className="rounded-2xl border-2 border-[#F5C400]/65 bg-white p-5 shadow-card">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAF2EC] pb-3 mb-3">
+                        <span className="font-display font-extrabold text-sm text-[#0D2218]">
+                          {activePress.name} — {activePress.tonnage} Pres Hattı
+                        </span>
+                        <span className="text-xs bg-[#FFF7D6] text-[#00381E] border border-[#F5C400]/50 px-3 py-0.5 rounded-full font-bold">
+                          Alaşım: {activePress.alloy}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
+                        <div>
+                          <span className="text-[#546B5E] block">Kütük (Billet) Çapı:</span>
+                          <strong className="text-[#0D2218] font-bold text-sm">{activePress.billet}</strong>
+                        </div>
+                        <div>
+                          <span className="text-[#546B5E] block">Maksimum Profil Genişliği:</span>
+                          <strong className="text-[#0D2218] font-bold text-sm">{activePress.maxWidth}</strong>
+                        </div>
+                        <div className="col-span-2 sm:col-span-1">
+                          <span className="text-[#546B5E] block">Kullanım Alanı:</span>
+                          <span className="text-[#0D2218] font-semibold">{activePress.application}</span>
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-slate-500 block">Maksimum Profil Genişliği:</span>
-                      <strong className="text-slate-800 font-semibold">{PRESS_CAPACITIES[activePressIdx].maxWidth}</strong>
-                    </div>
-                    <div className="col-span-2 sm:col-span-1">
-                      <span className="text-slate-500 block">Kullanım Alanı:</span>
-                      <span className="text-slate-800 font-medium">{PRESS_CAPACITIES[activePressIdx].application}</span>
-                    </div>
-                  </div>
-                </div>
+                  );
+                })()}
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
-      {/* ─── 5. WE OFFER · ALAŞIM TABLOSU & MEKANİK İŞLEMLER (LITE) ─────────── */}
-      <section className="py-16 bg-white border-b border-slate-200">
+      {/* ─── 7. ALAŞIM TABLOSU & MEKANİK İŞLEMLER ────────────────────────────── */}
+      <section className="py-16 bg-white border-b border-[#DCE7E0]">
         <div className="container-x space-y-10">
-          <div className="max-w-3xl space-y-2">
-            <p className="text-xs font-mono font-bold uppercase tracking-widest text-primary">
-              {t("offer.title")}
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              {t("offer.sub")}
-            </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              {t("offer.desc")}
-            </p>
-          </div>
+          <ScrollReveal className="max-w-3xl space-y-2">
+            <p className="eyebrow">{t("offer.title")}</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-black text-[#0D2218]">{t("offer.sub")}</h2>
+            <p className="text-sm text-[#4C6256] leading-relaxed">{t("offer.desc")}</p>
+          </ScrollReveal>
 
           <div className="grid gap-8 lg:grid-cols-12 items-start">
             {/* 6000 Serisi Alaşım Tablosu */}
-            <div className="lg:col-span-6 space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="font-bold text-sm text-slate-900 flex items-center gap-1.5">
-                  <Layers className="h-4 w-4 text-primary" />
-                  {t("offer.alloys")}
-                </h3>
-              </div>
+            <ScrollReveal direction="left" className="lg:col-span-6 space-y-3">
+              <h3 className="font-bold text-sm text-[#0D2218] flex items-center gap-2">
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#EAF4EE] text-[#005A32]">
+                  <Layers className="h-4 w-4" />
+                </span>
+                {t("offer.alloys")}
+              </h3>
 
-              <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-2xs">
+              <div className="overflow-x-auto rounded-2xl border border-[#DCE7E0] bg-white shadow-card">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-100 text-slate-700 uppercase tracking-wider font-mono text-[10px] border-b border-slate-200">
+                  <thead className="bg-[#005A32] text-white uppercase tracking-wider font-mono text-[10px]">
                     <tr>
-                      <th className="px-3 py-2.5">Termik / Sertlik</th>
-                      <th className="px-3 py-2.5 text-center">6060<br/><span className="text-[9px] text-slate-500 lowercase">AlMgSi0,5</span></th>
-                      <th className="px-3 py-2.5 text-center">6063<br/><span className="text-[9px] text-slate-500 lowercase">AlMg0,7Si</span></th>
-                      <th className="px-3 py-2.5 text-center">6005A<br/><span className="text-[9px] text-slate-500 lowercase">AlSiMgA</span></th>
-                      <th className="px-3 py-2.5 text-center">6082<br/><span className="text-[9px] text-slate-500 lowercase">AlSi1MgMn</span></th>
-                      <th className="px-3 py-2.5 text-center">6061<br/><span className="text-[9px] text-slate-500 lowercase">AlMg1SiCu</span></th>
+                      <th className="px-3.5 py-3">Termik / Sertlik</th>
+                      <th className="px-2.5 py-3 text-center">6060</th>
+                      <th className="px-2.5 py-3 text-center">6063</th>
+                      <th className="px-2.5 py-3 text-center">6005A</th>
+                      <th className="px-2.5 py-3 text-center">6082</th>
+                      <th className="px-2.5 py-3 text-center">6061</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                  <tbody className="divide-y divide-[#EAF2EC] text-[#234131]">
                     {ALLOY_MATRIX.map((row) => (
-                      <tr key={row.temper} className="hover:bg-slate-50/80 transition-colors">
-                        <td className="px-3 py-2 font-mono font-bold text-slate-900">
-                          {row.temper} <span className="font-normal text-[11px] text-slate-500 hidden sm:inline">- {row.desc}</span>
+                      <tr key={row.temper} className="hover:bg-[#F5FAF7] transition-colors">
+                        <td className="px-3.5 py-2.5 font-mono font-bold text-[#0D2218]">
+                          <span className="rounded bg-[#FFF7D6] px-1.5 py-0.5 text-[#00381E]">{row.temper}</span>
+                          <span className="font-sans font-normal text-[11px] text-[#546B5E] hidden sm:inline ml-2">
+                            {row.desc}
+                          </span>
                         </td>
-                        <td className="px-3 py-2 text-center">
-                          {row[6060] ? <span className="inline-block h-2.5 w-2.5 rounded-full bg-green-500" /> : <span className="text-slate-300">-</span>}
-                        </td>
-                        <td className="px-3 py-2 text-center">
-                          {row[6063] ? <span className="inline-block h-2.5 w-2.5 rounded-full bg-green-500" /> : <span className="text-slate-300">-</span>}
-                        </td>
-                        <td className="px-3 py-2 text-center">
-                          {row["6005A"] ? <span className="inline-block h-2.5 w-2.5 rounded-full bg-green-500" /> : <span className="text-slate-300">-</span>}
-                        </td>
-                        <td className="px-3 py-2 text-center">
-                          {row[6082] ? <span className="inline-block h-2.5 w-2.5 rounded-full bg-green-500" /> : <span className="text-slate-300">-</span>}
-                        </td>
-                        <td className="px-3 py-2 text-center">
-                          {row[6061] ? <span className="inline-block h-2.5 w-2.5 rounded-full bg-green-500" /> : <span className="text-slate-300">-</span>}
-                        </td>
+                        {([6060, 6063, "6005A", 6082, 6061] as const).map((col) => (
+                          <td key={col} className="px-2.5 py-2.5 text-center">
+                            {row[col] ? (
+                              <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#10B981] shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                            ) : (
+                              <span className="text-[#C8D8CE]">—</span>
+                            )}
+                          </td>
+                        ))}
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* 8 Mekanik İşlem Operasyonu Grid */}
-            <div className="lg:col-span-6 space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="font-bold text-sm text-slate-900 flex items-center gap-1.5">
-                  <Cpu className="h-4 w-4 text-primary" />
-                  {t("offer.machining")}
-                </h3>
-              </div>
+            <ScrollReveal direction="right" className="lg:col-span-6 space-y-3">
+              <h3 className="font-bold text-sm text-[#0D2218] flex items-center gap-2">
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#FFF7D6] text-[#00381E]">
+                  <Cpu className="h-4 w-4" />
+                </span>
+                {t("offer.machining")}
+              </h3>
 
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-2 gap-3">
                 {MECHANICAL_PROCESSES.map((proc) => (
-                  <div
-                    key={proc.id}
-                    className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 hover:bg-white hover:border-primary/40 hover:shadow-xs transition-all"
-                  >
-                    <span className="text-[10px] font-mono uppercase font-bold text-primary block truncate">
+                  <div key={proc.id} className="hilal-card p-3.5">
+                    <span className="text-[10px] font-mono uppercase font-bold text-[#005A32] block truncate">
                       {proc.en}
                     </span>
-                    <p className="font-bold text-xs text-slate-900 mt-0.5 truncate">{proc.title}</p>
-                    <p className="text-[11px] text-slate-500 mt-1 line-clamp-2 leading-tight">
-                      {proc.desc}
-                    </p>
+                    <p className="font-bold text-xs sm:text-sm text-[#0D2218] mt-0.5 truncate">{proc.title}</p>
+                    <p className="text-[11px] text-[#546B5E] mt-1 line-clamp-2 leading-snug">{proc.desc}</p>
                   </div>
                 ))}
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
-      {/* ─── 6. 4 ENTEGRE ÜRETİM SÜRECİ (Fotoğraf 1 İlhamı - Casthouse OLMADAN) ─ */}
-      <section className="py-16 bg-slate-50/50 border-b border-slate-200">
+      {/* ─── 8. 4 ENTEGRE ÜRETİM SÜRECİ ──────────────────────────────────────── */}
+      <section className="py-16 bg-background border-b border-[#DCE7E0]">
         <div className="container-x space-y-10">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <p className="text-xs font-mono font-bold uppercase tracking-widest text-primary">
-              {t("fac.badge")}
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              {t("fac.title")}
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
-              {t("fac.subtitle")}
-            </p>
-          </div>
+          <ScrollReveal className="text-center max-w-2xl mx-auto space-y-2">
+            <p className="eyebrow">{t("fac.badge")}</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-black text-[#0D2218]">{t("fac.title")}</h2>
+            <p className="text-xs sm:text-sm text-[#4C6256]">{t("fac.subtitle")}</p>
+          </ScrollReveal>
 
-          {/* 4'lü Checkerboard / Izgara Tasarım (Fotoğraf 1'deki tarz) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {facilities.map((facility, index) => {
               const isImageFirst = index === 0 || index === 1;
-
               return (
-                <div
-                  key={facility.title}
-                  className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col sm:flex-row group"
-                >
-                  {/* Image side */}
-                  <div className={`sm:w-1/2 overflow-hidden aspect-[4/3] sm:aspect-auto ${isImageFirst ? "order-1" : "order-1 sm:order-2"}`}>
-                    <img
-                      src={facility.image}
-                      alt={facility.title}
-                      className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      onError={(e) => {
-                        e.currentTarget.src = hero;
-                      }}
-                    />
-                  </div>
+                <ScrollReveal key={facility.title} delay={index * 75}>
+                  <div className="hilal-card overflow-hidden flex flex-col sm:flex-row group h-full">
+                    <div
+                      className={`sm:w-1/2 overflow-hidden aspect-[4/3] sm:aspect-auto ${
+                        isImageFirst ? "order-1" : "order-1 sm:order-2"
+                      }`}
+                    >
+                      <img
+                        src={facility.image}
+                        alt={facility.title}
+                        className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        onError={(e) => {
+                          e.currentTarget.src = hero;
+                        }}
+                      />
+                    </div>
 
-                  {/* Content side */}
-                  <div className={`sm:w-1/2 p-6 flex flex-col justify-between ${isImageFirst ? "order-2" : "order-2 sm:order-1"}`}>
-                    <div className="space-y-2.5">
-                      <div className="flex items-center gap-2">
-                        {facility.icon}
-                        <span className="font-mono text-xs uppercase font-bold text-slate-400">{facility.en}</span>
+                    <div
+                      className={`sm:w-1/2 p-6 flex flex-col justify-between ${
+                        isImageFirst ? "order-2" : "order-2 sm:order-1"
+                      }`}
+                    >
+                      <div className="space-y-2.5">
+                        <span className="inline-block rounded-full bg-[#EAF4EE] px-3 py-0.5 font-mono text-[10px] uppercase font-extrabold text-[#005A32]">
+                          {facility.en}
+                        </span>
+                        <h3 className="font-display font-extrabold text-lg text-[#0D2218] leading-snug">
+                          {facility.title}
+                        </h3>
+                        <p className="text-xs text-[#4C6256] leading-relaxed">{facility.desc}</p>
                       </div>
-                      <h3 className="font-extrabold text-lg text-slate-900 leading-snug">
-                        {facility.title}
-                      </h3>
-                      <p className="text-xs text-slate-600 leading-relaxed">
-                        {facility.desc}
-                      </p>
-                    </div>
 
-                    <div className="pt-4 mt-2 border-t border-slate-100">
-                      <Link
-                        to={facility.link}
-                        className="inline-flex items-center text-xs font-bold text-primary hover:text-primary/80 transition-colors group/link"
-                      >
-                        <span className="border-b border-primary pb-0.5">{t("fac.readMore")}</span>
-                        <ArrowRight className="ml-1 h-3.5 w-3.5 group-hover/link:translate-x-1 transition-transform" />
-                      </Link>
+                      <div className="pt-4 mt-3 border-t border-[#EAF2EC]">
+                        <Link
+                          to={facility.link}
+                          className="inline-flex items-center text-xs font-extrabold text-[#005A32] hover:text-[#00381E] transition-colors group/link"
+                        >
+                          <span>{t("fac.readMore")}</span>
+                          <ArrowRight className="ml-1.5 h-3.5 w-3.5 group-hover/link:translate-x-1 transition-transform" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
-                </div>
+                </ScrollReveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* ─── 7. HİZMET VERİLEN SEKTÖRLER (SECTORS) ───────────────────────────── */}
+      {/* ─── 9. ÖNE ÇIKAN SİSTEMLER / SEKTÖRLER (APP SYSTEM CARDS) ───────────── */}
       <section className="container-x py-16">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow">{t("sec.badge")}</p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900">{t("sec.title")}</h2>
-            <p className="text-sm text-slate-600 mt-1">{t("sec.subtitle")}</p>
+        <ScrollReveal>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">{t("sec.badge")}</p>
+              <h2 className="mt-1 font-display text-2xl sm:text-3xl font-black text-[#0D2218]">{t("sec.title")}</h2>
+              <p className="text-sm text-[#4C6256] mt-1">{t("sec.subtitle")}</p>
+            </div>
+            <Link to="/profiller" className="inline-flex items-center gap-1 text-sm font-extrabold text-[#005A32] hover:underline">
+              {t("nav.profiller")} <ChevronRight className="h-4 w-4" />
+            </Link>
           </div>
-          <Link to="/profiller" className="text-sm font-semibold text-primary hover:underline">
-            {t("nav.profiller")} →
-          </Link>
-        </div>
+        </ScrollReveal>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {sectors.map((s, i) => (
-            <Link
-              key={s.id}
-              to="/sektorler/$slug"
-              params={{ slug: s.slug }}
-              className="group relative overflow-hidden rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all"
-            >
-              <div className="aspect-[4/3] overflow-hidden">
-                <img
-                  src={s.image_url}
-                  alt={s.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  onError={(e) => {
-                    e.currentTarget.src = hero;
-                  }}
-                />
-              </div>
-              <div className="p-5">
-                <span className="font-mono text-xs font-bold text-primary">0{i + 1}</span>
-                <h3 className="mt-1 text-lg font-bold text-slate-900 group-hover:text-primary transition-colors">{s.title}</h3>
-                <p className="mt-1.5 text-xs text-slate-600 line-clamp-2 leading-relaxed">{s.summary}</p>
-              </div>
-            </Link>
+            <ScrollReveal key={s.id} delay={i * 60}>
+              <Link
+                to="/sektorler/$slug"
+                params={{ slug: s.slug }}
+                className="hilal-card group flex flex-col overflow-hidden h-full"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <img
+                    src={s.image_url}
+                    alt={s.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    onError={(e) => {
+                      e.currentTarget.src = hero;
+                    }}
+                  />
+                  <span className="absolute top-3 left-3 rounded-full bg-[#005A32]/90 backdrop-blur px-3 py-1 font-mono text-[11px] font-extrabold text-[#F5C400]">
+                    SERİ 0{i + 1}
+                  </span>
+                </div>
+                <div className="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-display text-lg font-extrabold text-[#0D2218] group-hover:text-[#005A32] transition-colors">
+                      {s.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs text-[#4C6256] line-clamp-2 leading-relaxed">{s.summary}</p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-[#EAF2EC] flex items-center justify-between text-xs font-bold text-[#005A32]">
+                    <span className="rounded-md bg-[#EAF4EE] px-2 py-0.5 text-[11px]">Detay &amp; Teklif</span>
+                    <span className="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      İncele <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </ScrollReveal>
           ))}
         </div>
       </section>
 
-      {/* ─── 8. KURUMSAL DEĞERLER (VALUES) ──────────────────────────────────── */}
-      <section className="bg-slate-50 py-16 border-y border-slate-200">
+      {/* ─── 10. KURUMSAL DEĞERLER ────────────────────────────────────────────── */}
+      <section className="bg-white py-16 border-y border-[#DCE7E0]">
         <div className="container-x">
-          <div className="text-center max-w-xl mx-auto mb-10">
+          <ScrollReveal className="text-center max-w-xl mx-auto mb-10">
             <p className="eyebrow">{t("val.badge")}</p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900">{t("val.title")}</h2>
-          </div>
+            <h2 className="mt-1 font-display text-2xl sm:text-3xl font-black text-[#0D2218]">{t("val.title")}</h2>
+          </ScrollReveal>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {values.map((v) => (
-              <div key={v.t} className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs flex items-start gap-3.5">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
-                  <v.icon className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="font-bold text-sm text-slate-900">{v.t}</h3>
-                  <p className="mt-1 text-xs text-slate-600 leading-relaxed">{v.d}</p>
+            {values.map((v, idx) => (
+              <ScrollReveal key={v.t} delay={idx * 50}>
+                <div className="hilal-card p-5 flex items-start gap-4 h-full">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#005A32] text-[#F5C400] shadow-sm">
+                    <v.icon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="font-display font-extrabold text-sm text-[#0D2218]">{v.t}</h3>
+                    <p className="mt-1 text-xs text-[#4C6256] leading-relaxed">{v.d}</p>
+                  </div>
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── 9. GÜNCEL HABERLER (POSTS) ─────────────────────────────────────── */}
+      {/* ─── 11. GÜNCEL HABERLER (APP CANLI RSS STYLE) ───────────────────────── */}
       <section className="container-x py-16">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow">{t("nav.haberler")}</p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900">Hilal'den Güncel Gelişmeler</h2>
-          </div>
-          <Link to="/haberler" className="text-sm font-semibold text-primary hover:underline">
-            {t("nav.haberler")} →
-          </Link>
-        </div>
-
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {posts.slice(0, 4).map((p) => (
-            <Link
-              key={p.id}
-              to="/haberler/$slug"
-              params={{ slug: p.slug }}
-              className="group grid gap-4 sm:grid-cols-[180px_1fr] rounded-xl overflow-hidden bg-white border border-slate-200 p-3 shadow-2xs hover:border-primary/40 transition-all"
-            >
-              <img
-                src={p.image_url}
-                alt={p.title}
-                loading="lazy"
-                className="aspect-video w-full rounded-lg object-cover sm:aspect-square"
-                onError={(e) => {
-                  e.currentTarget.src = hero;
-                }}
-              />
-              <div className="flex flex-col justify-center">
-                <p className="font-mono text-xs text-slate-500">
-                  {new Date(p.published_at).toLocaleDateString(
-                    language === "tr" ? "tr-TR" : language === "de" ? "de-DE" : language === "ru" ? "ru-RU" : language === "fa" ? "fa-IR" : "en-US"
-                  )}
-                </p>
-                <h3 className="mt-1 text-base font-bold text-slate-900 group-hover:text-primary transition-colors leading-snug">
-                  {p.title}
-                </h3>
-                <p className="mt-1.5 text-xs text-slate-600 line-clamp-2 leading-relaxed">{p.excerpt}</p>
-              </div>
+        <ScrollReveal>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow flex items-center gap-1.5">
+                <Newspaper className="h-3.5 w-3.5" /> hilal.com.tr&apos;den Güncel Haberler
+              </p>
+              <h2 className="mt-1 font-display text-2xl sm:text-3xl font-black text-[#0D2218]">
+                Hilal&apos;den Güncel Gelişmeler
+              </h2>
+            </div>
+            <Link to="/haberler" className="inline-flex items-center gap-1 text-sm font-extrabold text-[#005A32] hover:underline">
+              Tümü <ChevronRight className="h-4 w-4" />
             </Link>
+          </div>
+        </ScrollReveal>
+
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {posts.slice(0, 4).map((p, idx) => (
+            <ScrollReveal key={p.id} delay={idx * 65}>
+              <Link
+                to="/haberler/$slug"
+                params={{ slug: p.slug }}
+                className="hilal-card group grid gap-4 sm:grid-cols-[170px_1fr] overflow-hidden p-3.5 h-full"
+              >
+                <div className="overflow-hidden rounded-xl">
+                  <img
+                    src={p.image_url}
+                    alt={p.title}
+                    loading="lazy"
+                    className="aspect-video sm:aspect-square h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    onError={(e) => {
+                      e.currentTarget.src = hero;
+                    }}
+                  />
+                </div>
+                <div className="flex flex-col justify-center">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[11px] font-extrabold text-[#C28E00]">
+                      {new Date(p.published_at).toLocaleDateString(
+                        language === "tr"
+                          ? "tr-TR"
+                          : language === "de"
+                          ? "de-DE"
+                          : language === "ru"
+                          ? "ru-RU"
+                          : language === "fa"
+                          ? "fa-IR"
+                          : "en-US"
+                      )}
+                    </span>
+                    <span className="rounded-full bg-[#EAF4EE] px-2 py-0.5 text-[10px] font-extrabold text-[#005A32]">
+                      CANLI
+                    </span>
+                  </div>
+                  <h3 className="mt-1.5 font-display text-base font-extrabold text-[#0D2218] group-hover:text-[#005A32] transition-colors leading-snug">
+                    {p.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs text-[#4C6256] line-clamp-2 leading-relaxed">{p.excerpt}</p>
+                </div>
+              </Link>
+            </ScrollReveal>
           ))}
         </div>
       </section>
 
-      {/* ─── 10. ÇAĞRI VE İLETİŞİM (CTA) ────────────────────────────────────── */}
-      <section className="bg-primary text-primary-foreground py-14">
-        <div className="container-x flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{t("cta.title")}</h2>
-            <p className="mt-1.5 max-w-xl text-steel text-xs sm:text-sm">
-              {t("cta.subtitle")}
-            </p>
+      {/* ─── 12. ÇAĞRI VE İLETİŞİM BANNERI ───────────────────────────────────── */}
+      <section className="container-x pb-16">
+        <ScrollReveal direction="scale">
+          <div className="relative overflow-hidden rounded-3xl bg-forest-gradient p-8 sm:p-12 text-white shadow-2xl border border-[#0E7D4A]/45">
+            <div className="pointer-events-none absolute inset-0 bg-blueprint-grid opacity-25" />
+            <div className="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+              <div>
+                <span className="pill-yellow text-[11px] uppercase">Hızlı Teklif &amp; Mühendislik</span>
+                <h2 className="mt-3 font-display text-2xl sm:text-3xl font-black tracking-tight">{t("cta.title")}</h2>
+                <p className="mt-2 max-w-xl text-[#CBE6D7] text-xs sm:text-sm leading-relaxed">{t("cta.subtitle")}</p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  asChild
+                  size="lg"
+                  className="sheen-hover rounded-2xl bg-gold-gradient text-[#00381E] hover:brightness-105 font-extrabold h-12 px-6 shadow-gold"
+                >
+                  <Link to="/teklif-al">
+                    {t("cta.quote")} <ArrowRight className="ml-1.5 h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  className="rounded-2xl border border-white/25 bg-white/10 text-white hover:bg-white/20 backdrop-blur font-bold h-12 px-5"
+                >
+                  <a href={COMPANY.phoneHref} className="flex items-center gap-2">
+                    <Phone className="h-4 w-4 text-[#F5C400]" />
+                    {COMPANY.phone}
+                  </a>
+                </Button>
+              </div>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Button asChild size="lg" variant="secondary" className="shadow-sm font-semibold">
-              <Link to="/teklif-al">{t("cta.quote")}</Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"
-            >
-              <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>
-            </Button>
-          </div>
-        </div>
+        </ScrollReveal>
       </section>
     </SiteLayout>
   );

@@ -21,6 +21,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { SiteLayout } from "@/components/site/SiteLayout";
 import { getJobs, submitJobApplication, type JobPosition } from "@/lib/api.functions";
 
 export const Route = createFileRoute("/kariyer")({
@@ -57,31 +58,44 @@ function KariyerPage() {
   };
 
   return (
-    <div className="bg-background text-foreground">
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-graphite via-slate-900 to-graphite py-20 text-graphite-foreground">
-        <div className="container-x relative z-10 text-center">
-          <p className="eyebrow text-brand-yellow">Kariyer Fırsatları</p>
-          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Geleceği Birlikte <span className="text-primary">Şekillendirelim</span>
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-steel sm:text-lg">
-            Hilal Alüminyum olarak inovasyona, mühendislik gücüne ve sürekli gelişime inanan bir ekiple büyüyoruz.
-            Yeteneklerinizi değerlendirebileceğiniz açık pozisyonlarımızı inceleyin ve aramıza katılın.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button size="lg" onClick={() => {
-              const el = document.getElementById("pozisyonlar");
-              el?.scrollIntoView({ behavior: "smooth" });
-            }}>
-              Açık Pozisyonları Gör <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-            <Button size="lg" variant="outline" className="border-steel/30 text-white hover:bg-white/10" onClick={() => openApply()}>
-              Genel Başvuru Yap
-            </Button>
+    <SiteLayout>
+      <div className="bg-background text-foreground">
+        {/* Hero */}
+        <section className="container-x pt-6 pb-2">
+          <div className="relative overflow-hidden rounded-3xl bg-forest-gradient px-6 py-16 sm:px-10 text-white shadow-2xl border border-[#0E7D4A]/45 text-center">
+            <div className="pointer-events-none absolute inset-0 bg-blueprint-grid opacity-30" />
+            <div className="relative z-10">
+              <span className="pill-yellow text-[11px] uppercase">Kariyer Fırsatları</span>
+              <h1 className="mt-4 font-display text-4xl font-black tracking-tight sm:text-5xl text-white">
+                Geleceği Birlikte <span className="text-[#F5C400]">Şekillendirelim</span>
+              </h1>
+              <p className="mx-auto mt-4 max-w-2xl text-base text-[#CBE6D7] sm:text-lg">
+                Hilal Alüminyum olarak inovasyona, mühendislik gücüne ve sürekli gelişime inanan bir ekiple büyüyoruz.
+                Yeteneklerinizi değerlendirebileceğiniz açık pozisyonlarımızı inceleyin ve aramıza katılın.
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-4">
+                <Button
+                  size="lg"
+                  className="sheen-hover rounded-2xl bg-gold-gradient text-[#00381E] font-extrabold shadow-gold hover:brightness-105"
+                  onClick={() => {
+                    const el = document.getElementById("pozisyonlar");
+                    el?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                >
+                  Açık Pozisyonları Gör <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="rounded-2xl border-white/25 bg-white/10 text-white hover:bg-white/20"
+                  onClick={() => openApply()}
+                >
+                  Genel Başvuru Yap
+                </Button>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
       {/* Values & Culture */}
       <section className="container-x py-16">
@@ -266,7 +280,8 @@ function KariyerPage() {
         onClose={() => setApplyModalOpen(false)}
         job={selectedJob}
       />
-    </div>
+      </div>
+    </SiteLayout>
   );
 }
 

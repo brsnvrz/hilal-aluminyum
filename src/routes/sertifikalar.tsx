@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Award } from "lucide-react";
 import { SiteLayout, PageHero } from "@/components/site/SiteLayout";
+import { ScrollReveal } from "@/components/site/MotionPrimitives";
 import { CERTIFICATES } from "@/lib/documents";
 
 export const Route = createFileRoute("/sertifikalar")({
@@ -19,12 +21,37 @@ export const Route = createFileRoute("/sertifikalar")({
 function Page() {
   return (
     <SiteLayout>
-      <PageHero eyebrow="Sertifikalar" title="Kalite belgelerimiz" text="Hilal Alüminyum sertifikaları ve test belgeleri." />
-      <section className="container-x grid gap-6 py-16 sm:grid-cols-2 lg:grid-cols-4">
+      <PageHero
+        eyebrow="ISO · TSE · QUALANOD · QUALICOAT"
+        title="Kalite belgelerimiz"
+        text="Hilal Alüminyum uluslararası kalite sertifikaları ve test belgeleri."
+      />
+      <section className="container-x grid gap-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
         {CERTIFICATES.map((image, i) => (
-          <a key={image} href={image} target="_blank" rel="noreferrer" className="bg-card p-4 shadow-card" aria-label={`Belge ${i + 1} — tam boyut`}>
-            <img src={image} alt={`Hilal Alüminyum kalite belgesi ${i + 1}`} loading="lazy" className="aspect-[3/4] w-full object-contain" />
-          </a>
+          <ScrollReveal key={image} delay={i * 50}>
+            <a
+              href={image}
+              target="_blank"
+              rel="noreferrer"
+              className="hilal-card group flex flex-col p-4 h-full"
+              aria-label={`Belge ${i + 1} — tam boyut`}
+            >
+              <div className="overflow-hidden rounded-xl bg-[#F3F7F4] border border-[#DCE7E0] p-2">
+                <img
+                  src={image}
+                  alt={`Hilal Alüminyum kalite belgesi ${i + 1}`}
+                  loading="lazy"
+                  className="aspect-[3/4] w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="mt-3 flex items-center justify-between text-xs font-bold text-[#005A32]">
+                <span className="inline-flex items-center gap-1.5">
+                  <Award className="h-4 w-4 text-[#C28E00]" /> Belge #{i + 1}
+                </span>
+                <span className="rounded-full bg-[#EAF4EE] px-2.5 py-0.5 text-[10px]">Tam Boyut →</span>
+              </div>
+            </a>
+          </ScrollReveal>
         ))}
       </section>
     </SiteLayout>
