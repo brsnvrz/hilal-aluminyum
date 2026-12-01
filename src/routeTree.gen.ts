@@ -13,11 +13,13 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as HesaplamaRouteImport } from './routes/hesaplama'
 import { Route as IletisimRouteImport } from './routes/iletisim'
-import { Route as KariyerRouteImport } from './routes/kariyer'
 import { Route as KataloglarRouteImport } from './routes/kataloglar'
+import { Route as PencereTalebiRouteImport } from './routes/pencere-talebi'
 import { Route as ProfillerRouteImport } from './routes/profiller'
+import { Route as RenkPaletiRouteImport } from './routes/renk-paleti'
 import { Route as SertifikalarRouteImport } from './routes/sertifikalar'
 import { Route as TeklifAlRouteImport } from './routes/teklif-al'
+import { Route as UretimRouteImport } from './routes/uretim'
 import { Route as HaberlerIndexRouteImport } from './routes/haberler.index'
 import { Route as HaberlerSlugRouteImport } from './routes/haberler.$slug'
 import { Route as SektorlerSlugRouteImport } from './routes/sektorler.$slug'
@@ -42,19 +44,24 @@ const IletisimRoute = IletisimRouteImport.update({
   path: '/iletisim',
   getParentRoute: () => rootRouteImport,
 } as any)
-const KariyerRoute = KariyerRouteImport.update({
-  id: '/kariyer',
-  path: '/kariyer',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const KataloglarRoute = KataloglarRouteImport.update({
   id: '/kataloglar',
   path: '/kataloglar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PencereTalebiRoute = PencereTalebiRouteImport.update({
+  id: '/pencere-talebi',
+  path: '/pencere-talebi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfillerRoute = ProfillerRouteImport.update({
   id: '/profiller',
   path: '/profiller',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RenkPaletiRoute = RenkPaletiRouteImport.update({
+  id: '/renk-paleti',
+  path: '/renk-paleti',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SertifikalarRoute = SertifikalarRouteImport.update({
@@ -65,6 +72,11 @@ const SertifikalarRoute = SertifikalarRouteImport.update({
 const TeklifAlRoute = TeklifAlRouteImport.update({
   id: '/teklif-al',
   path: '/teklif-al',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UretimRoute = UretimRouteImport.update({
+  id: '/uretim',
+  path: '/uretim',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HaberlerIndexRoute = HaberlerIndexRouteImport.update({
@@ -88,11 +100,13 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/hesaplama': typeof HesaplamaRoute
   '/iletisim': typeof IletisimRoute
-  '/kariyer': typeof KariyerRoute
   '/kataloglar': typeof KataloglarRoute
+  '/pencere-talebi': typeof PencereTalebiRoute
   '/profiller': typeof ProfillerRoute
+  '/renk-paleti': typeof RenkPaletiRoute
   '/sertifikalar': typeof SertifikalarRoute
   '/teklif-al': typeof TeklifAlRoute
+  '/uretim': typeof UretimRoute
   '/haberler/$slug': typeof HaberlerSlugRoute
   '/sektorler/$slug': typeof SektorlerSlugRoute
   '/haberler/': typeof HaberlerIndexRoute
@@ -102,11 +116,13 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/hesaplama': typeof HesaplamaRoute
   '/iletisim': typeof IletisimRoute
-  '/kariyer': typeof KariyerRoute
   '/kataloglar': typeof KataloglarRoute
+  '/pencere-talebi': typeof PencereTalebiRoute
   '/profiller': typeof ProfillerRoute
+  '/renk-paleti': typeof RenkPaletiRoute
   '/sertifikalar': typeof SertifikalarRoute
   '/teklif-al': typeof TeklifAlRoute
+  '/uretim': typeof UretimRoute
   '/haberler/$slug': typeof HaberlerSlugRoute
   '/sektorler/$slug': typeof SektorlerSlugRoute
   '/haberler': typeof HaberlerIndexRoute
@@ -117,11 +133,13 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/hesaplama': typeof HesaplamaRoute
   '/iletisim': typeof IletisimRoute
-  '/kariyer': typeof KariyerRoute
   '/kataloglar': typeof KataloglarRoute
+  '/pencere-talebi': typeof PencereTalebiRoute
   '/profiller': typeof ProfillerRoute
+  '/renk-paleti': typeof RenkPaletiRoute
   '/sertifikalar': typeof SertifikalarRoute
   '/teklif-al': typeof TeklifAlRoute
+  '/uretim': typeof UretimRoute
   '/haberler/$slug': typeof HaberlerSlugRoute
   '/sektorler/$slug': typeof SektorlerSlugRoute
   '/haberler/': typeof HaberlerIndexRoute
@@ -133,11 +151,13 @@ export interface FileRouteTypes {
     | '/admin'
     | '/hesaplama'
     | '/iletisim'
-    | '/kariyer'
     | '/kataloglar'
+    | '/pencere-talebi'
     | '/profiller'
+    | '/renk-paleti'
     | '/sertifikalar'
     | '/teklif-al'
+    | '/uretim'
     | '/haberler/$slug'
     | '/sektorler/$slug'
     | '/haberler/'
@@ -147,11 +167,13 @@ export interface FileRouteTypes {
     | '/admin'
     | '/hesaplama'
     | '/iletisim'
-    | '/kariyer'
     | '/kataloglar'
+    | '/pencere-talebi'
     | '/profiller'
+    | '/renk-paleti'
     | '/sertifikalar'
     | '/teklif-al'
+    | '/uretim'
     | '/haberler/$slug'
     | '/sektorler/$slug'
     | '/haberler'
@@ -161,11 +183,13 @@ export interface FileRouteTypes {
     | '/admin'
     | '/hesaplama'
     | '/iletisim'
-    | '/kariyer'
     | '/kataloglar'
+    | '/pencere-talebi'
     | '/profiller'
+    | '/renk-paleti'
     | '/sertifikalar'
     | '/teklif-al'
+    | '/uretim'
     | '/haberler/$slug'
     | '/sektorler/$slug'
     | '/haberler/'
@@ -176,11 +200,13 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   HesaplamaRoute: typeof HesaplamaRoute
   IletisimRoute: typeof IletisimRoute
-  KariyerRoute: typeof KariyerRoute
   KataloglarRoute: typeof KataloglarRoute
+  PencereTalebiRoute: typeof PencereTalebiRoute
   ProfillerRoute: typeof ProfillerRoute
+  RenkPaletiRoute: typeof RenkPaletiRoute
   SertifikalarRoute: typeof SertifikalarRoute
   TeklifAlRoute: typeof TeklifAlRoute
+  UretimRoute: typeof UretimRoute
   HaberlerSlugRoute: typeof HaberlerSlugRoute
   SektorlerSlugRoute: typeof SektorlerSlugRoute
   HaberlerIndexRoute: typeof HaberlerIndexRoute
@@ -216,13 +242,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IletisimRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/kariyer': {
-      id: '/kariyer'
-      path: '/kariyer'
-      fullPath: '/kariyer'
-      preLoaderRoute: typeof KariyerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/kataloglar': {
       id: '/kataloglar'
       path: '/kataloglar'
@@ -230,11 +249,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KataloglarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pencere-talebi': {
+      id: '/pencere-talebi'
+      path: '/pencere-talebi'
+      fullPath: '/pencere-talebi'
+      preLoaderRoute: typeof PencereTalebiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profiller': {
       id: '/profiller'
       path: '/profiller'
       fullPath: '/profiller'
       preLoaderRoute: typeof ProfillerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/renk-paleti': {
+      id: '/renk-paleti'
+      path: '/renk-paleti'
+      fullPath: '/renk-paleti'
+      preLoaderRoute: typeof RenkPaletiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sertifikalar': {
@@ -249,6 +282,13 @@ declare module '@tanstack/react-router' {
       path: '/teklif-al'
       fullPath: '/teklif-al'
       preLoaderRoute: typeof TeklifAlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uretim': {
+      id: '/uretim'
+      path: '/uretim'
+      fullPath: '/uretim'
+      preLoaderRoute: typeof UretimRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/haberler/': {
@@ -280,11 +320,13 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   HesaplamaRoute: HesaplamaRoute,
   IletisimRoute: IletisimRoute,
-  KariyerRoute: KariyerRoute,
   KataloglarRoute: KataloglarRoute,
+  PencereTalebiRoute: PencereTalebiRoute,
   ProfillerRoute: ProfillerRoute,
+  RenkPaletiRoute: RenkPaletiRoute,
   SertifikalarRoute: SertifikalarRoute,
   TeklifAlRoute: TeklifAlRoute,
+  UretimRoute: UretimRoute,
   HaberlerSlugRoute: HaberlerSlugRoute,
   SektorlerSlugRoute: SektorlerSlugRoute,
   HaberlerIndexRoute: HaberlerIndexRoute,

@@ -120,7 +120,7 @@ const FALLBACK_SECTORS = [
     title: "Özel Tasarım ve Kalıp Profilleri",
     summary: "Teknik çiziminize özel kalıp üretimi ve talaşlı imalat çözümleri.",
     body: "Standart katalog profillerinin yanı sıra müşterilerimizin teknik çizim ve numunelerine göre özel kalıp açımı, ekstrüzyon üretimi ve yüzey işlemi süreçlerini anahtar teslim yönetiyoruz.",
-    image_url: "/images/hero.jpg",
+    image_url: "/images/ozel-profil.jpg",
     sort: 6,
   },
 ];
@@ -132,7 +132,7 @@ const FALLBACK_POSTS = [
     title: "Stok Kapasitemizi ve Ürün Yelpazemizi Genişlettik",
     excerpt: "Genişleyen depo alanımız ve zengin profil portföyümüz ile sektörün taleplerine çok daha hızlı yanıt veriyoruz.",
     body: "Hilal Alüminyum olarak müşteri memnuniyetini en üst düzeye çıkarmak amacıyla Kağıthane tesislerimizdeki profil stok kapasitemizi artırdık. Mimari sistemlerden solar konstrüksiyon profillerine kadar geniş ürün gamımızla hizmetinizdeyiz.",
-    image_url: "/images/hero.jpg",
+    image_url: "/images/stok-depo.jpg",
     category: "haber",
     status: "yayında",
     author_username: "admin",

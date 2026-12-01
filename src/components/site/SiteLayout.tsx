@@ -13,20 +13,22 @@ import {
   Layers,
   Award,
   Newspaper,
-  Briefcase,
+  Palette,
+  Grid2X2,
+  Factory,
   Building2,
   Home,
   ChevronRight,
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
 import logo from "@/assets/brand/hilal-group-logo.png";
 import hilalMark from "@/assets/brand/hilal-mark.png";
 import { useLanguage } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { ScrollProgressBar } from "@/components/site/MotionPrimitives";
 import { getPublicActiveWhatsapp, trackWhatsappClick } from "@/lib/api.functions";
+import { buildWhatsappUrl, getWhatsappTarget } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 export const COMPANY = {
@@ -45,11 +47,13 @@ function Header() {
 
   const navItems = [
     { to: "/profiller", label: t("nav.profiller"), desc: "Sistemler ve profiller", icon: Layers },
+    { to: "/pencere-talebi", label: t("nav.pencereTalebi"), desc: "Otomatik kolay pencere talebi", icon: Grid2X2 },
+    { to: "/renk-paleti", label: t("nav.renkPaleti"), desc: "RAL, eloksal & ahşap kartela", icon: Palette },
+    { to: "/uretim", label: t("nav.uretim"), desc: "Pres hatları, alaşım & CNC", icon: Factory },
     { to: "/kataloglar", label: t("nav.kataloglar"), desc: "Resmi PDF kataloglar", icon: FileText },
     { to: "/hesaplama", label: t("nav.hesaplama"), desc: "Canlı ağırlık & kesit", icon: Calculator },
     { to: "/sertifikalar", label: t("nav.sertifikalar"), desc: "ISO, TSE, Qualanod", icon: Award },
     { to: "/haberler", label: t("nav.haberler"), desc: "Fuar & güncel akış", icon: Newspaper },
-    { to: "/kariyer", label: t("nav.kariyer"), desc: "Açık pozisyonlar", icon: Briefcase },
     { to: "/iletisim", label: t("nav.iletisim"), desc: "Kağıthane & Edirne OSB", icon: Building2 },
   ] as const;
 
@@ -84,7 +88,7 @@ function Header() {
           {/* App-style green rounded menu button on mobile/tablet */}
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-xl bg-[#005A32] text-white shadow-sm lg:hidden hover:bg-[#004626] transition-all active:scale-95"
+            className="grid h-10 w-10 place-items-center rounded-xl bg-[#005A32] text-white shadow-sm xl:hidden hover:bg-[#004626] transition-all active:scale-95"
             onClick={() => setOpen(true)}
             aria-label="Menü"
           >
@@ -101,15 +105,15 @@ function Header() {
         </div>
 
         {/* Desktop Pill Navigation */}
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0.5 xl:flex">
           {navItems.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="px-3.5 py-2 text-sm font-semibold text-[#234131] transition-all hover:text-[#005A32] hover:bg-[#EAF3ED] rounded-full"
+              className="px-2.5 py-2 text-[13px] font-semibold text-[#234131] transition-all hover:text-[#005A32] hover:bg-[#EAF3ED] rounded-full whitespace-nowrap"
               activeProps={{
                 className:
-                  "text-[#00381E] font-extrabold bg-[#F5C400] shadow-[0_4px_14px_-4px_rgba(245,196,0,0.65)] rounded-full hover:bg-[#F5C400]",
+                  "text-[#00381E] font-extrabold bg-[#F5C400] shadow-[0_4px_14px_-4px_rgba(245,196,0,0.65)] rounded-full hover:bg-[#F5C400] whitespace-nowrap",
               }}
             >
               {n.label}
@@ -135,7 +139,7 @@ function Header() {
 
       {/* App-Style Slide-In Forest Green & White Navigation Drawer */}
       {open && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 z-50 xl:hidden flex">
           {/* Backdrop */}
           <div
             className="fixed inset-0 bg-[#002212]/60 backdrop-blur-xs animate-in fade-in duration-200"
@@ -232,11 +236,13 @@ function Footer() {
 
   const navItems = [
     { to: "/profiller", label: t("nav.profiller") },
+    { to: "/pencere-talebi", label: t("nav.pencereTalebi") },
+    { to: "/renk-paleti", label: t("nav.renkPaleti") },
+    { to: "/uretim", label: t("nav.uretim") },
     { to: "/kataloglar", label: t("nav.kataloglar") },
     { to: "/hesaplama", label: t("nav.hesaplama") },
     { to: "/sertifikalar", label: t("nav.sertifikalar") },
     { to: "/haberler", label: t("nav.haberler") },
-    { to: "/kariyer", label: t("nav.kariyer") },
     { to: "/iletisim", label: t("nav.iletisim") },
   ] as const;
 
@@ -301,35 +307,24 @@ function Footer() {
 }
 
 function FloatingWhatsappButton() {
+  const { language } = useLanguage();
   const { data: activeWa } = useQuery({
     queryKey: ["public-whatsapp"],
     queryFn: () => getPublicActiveWhatsapp(),
     refetchInterval: 15000,
   });
 
-  const isBusy = activeWa ? !activeWa.available : false;
+  const target = getWhatsappTarget(language, activeWa);
+  const waUrl = buildWhatsappUrl(language, undefined, activeWa);
 
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
 
-    if (!activeWa || !activeWa.available || !activeWa.url) {
-      toast.warning("Müşteri temsilcilerimiz şu anda meşguldür. Lütfen bizi telefonla arayınız: (0212) 224 25 70", {
-        duration: 5000,
-        action: {
-          label: "Hemen Ara",
-          onClick: () => {
-            window.location.href = COMPANY.phoneHref;
-          },
-        },
-      });
-      return;
-    }
-
-    if (activeWa.id) {
+    if (language === "tr" && activeWa?.available && activeWa.id) {
       trackWhatsappClick({ data: { id: activeWa.id } }).catch(() => {});
     }
 
-    window.open(activeWa.url, "_blank", "noopener,noreferrer");
+    window.open(waUrl, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -337,36 +332,19 @@ function FloatingWhatsappButton() {
       <button
         type="button"
         onClick={handleClick}
-        aria-label="WhatsApp"
-        title={
-          isBusy
-            ? "Müşteri hatlarımız şu anda meşguldür"
-            : activeWa?.label
-            ? `WhatsApp: ${activeWa.label}`
-            : "WhatsApp ile İletişime Geçin"
-        }
+        aria-label={`WhatsApp (${target.label})`}
+        title={`WhatsApp · ${target.label}: ${target.displayPhone}`}
         className={cn(
           "group relative grid h-15 w-15 place-items-center rounded-full text-white shadow-2xl transition-all duration-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border-2 border-[#F5C400] cursor-pointer",
-          isBusy
-            ? "bg-amber-600 hover:bg-amber-700 focus-visible:ring-amber-500"
-            : "bg-forest-gradient hover:brightness-110 animate-hilal-glow focus-visible:ring-[#005A32]"
+          "bg-forest-gradient hover:brightness-110 animate-hilal-glow focus-visible:ring-[#005A32]"
         )}
       >
         <MessageCircle className="h-6 w-6 text-[#F5C400] transition-transform group-hover:scale-110" />
 
-        {isBusy ? (
-          <span
-            title="Hat Meşgul"
-            className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold text-white shadow-md ring-2 ring-white"
-          >
-            !
-          </span>
-        ) : (
-          <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22C55E] opacity-80" />
-            <span className="relative inline-flex h-3.5 w-3.5 rounded-full bg-[#22C55E] ring-2 ring-white" />
-          </span>
-        )}
+        <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22C55E] opacity-80" />
+          <span className="relative inline-flex h-3.5 w-3.5 rounded-full bg-[#22C55E] ring-2 ring-white" />
+        </span>
       </button>
     </div>
   );

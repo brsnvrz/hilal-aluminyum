@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { SiteLayout, PageHero, COMPANY } from "@/components/site/SiteLayout";
 import { ScrollReveal } from "@/components/site/MotionPrimitives";
 import { getPublicActiveWhatsapp } from "@/lib/api.functions";
+import { useLanguage } from "@/lib/i18n";
+import { buildWhatsappUrl, getWhatsappTarget } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/iletisim")({
   head: () => ({
@@ -21,24 +23,19 @@ export const Route = createFileRoute("/iletisim")({
 });
 
 function Page() {
+  const { language } = useLanguage();
   const { data: activeWa } = useQuery({
     queryKey: ["public-whatsapp"],
     queryFn: () => getPublicActiveWhatsapp(),
   });
 
-  const waItem = activeWa?.available
-    ? {
-        icon: MessageCircle,
-        t: "WhatsApp",
-        v: activeWa.label ? `${activeWa.label} (+${activeWa.phone})` : `+${activeWa.phone}`,
-        href: activeWa.url || undefined,
-      }
-    : {
-        icon: MessageCircle,
-        t: "WhatsApp",
-        v: "Hatlarımız şu anda meşguldür (Telefonla arayınız)",
-        href: COMPANY.phoneHref,
-      };
+  const waTarget = getWhatsappTarget(language, activeWa);
+  const waItem = {
+    icon: MessageCircle,
+    t: "WhatsApp",
+    v: `${waTarget.label} (${waTarget.displayPhone})`,
+    href: buildWhatsappUrl(language, undefined, activeWa),
+  };
 
   const items: { icon: typeof Phone; t: string; v: string; href?: string }[] = [
     { icon: Phone, t: "Telefon", v: COMPANY.phone, href: COMPANY.phoneHref },

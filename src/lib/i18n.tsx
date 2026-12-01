@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Language = "tr" | "en" | "de" | "ru" | "fa";
+export type Language = "tr" | "en" | "ar" | "ru" | "de" | "fa";
 
 export interface LanguageOption {
   code: Language;
@@ -13,8 +13,9 @@ export interface LanguageOption {
 export const LANGUAGES: LanguageOption[] = [
   { code: "tr", name: "Türkçe", nativeName: "Türkçe", dir: "ltr", flagTitle: "Türkiye" },
   { code: "en", name: "İngilizce", nativeName: "English", dir: "ltr", flagTitle: "English" },
-  { code: "de", name: "Almanca", nativeName: "Deutsch", dir: "ltr", flagTitle: "Deutschland" },
+  { code: "ar", name: "Arapça", nativeName: "العربية", dir: "rtl", flagTitle: "العربية" },
   { code: "ru", name: "Rusça", nativeName: "Русский", dir: "ltr", flagTitle: "Россия" },
+  { code: "de", name: "Almanca", nativeName: "Deutsch", dir: "ltr", flagTitle: "Deutschland" },
   { code: "fa", name: "Farsça", nativeName: "فارسی", dir: "rtl", flagTitle: "ایران" },
 ];
 
@@ -48,6 +49,14 @@ export const FlagIcon = ({ code, className = "h-4 w-5 rounded-xs object-cover sh
             <path d="M30,0 v30 M0,15 h60" stroke="#fff" strokeWidth="10" />
             <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" strokeWidth="6" />
           </g>
+        </svg>
+      );
+    case "ar":
+      return (
+        <svg viewBox="0 0 9 6" className={className} aria-label="العربية" xmlns="http://www.w3.org/2000/svg">
+          <rect width="9" height="6" fill="#006C35" />
+          <rect x="1.8" y="2.2" width="5.4" height="0.7" rx="0.35" fill="#FFFFFF" />
+          <rect x="2.4" y="3.5" width="4.2" height="0.45" rx="0.2" fill="#FFFFFF" />
         </svg>
       );
     case "de":
@@ -84,11 +93,13 @@ export const translations = {
   tr: {
     // Nav
     "nav.profiller": "Profillerimiz",
+    "nav.pencereTalebi": "Pencere Talebi",
+    "nav.renkPaleti": "Renk Paleti",
+    "nav.uretim": "Üretim & Tesisler",
     "nav.kataloglar": "E-Katalog",
     "nav.hesaplama": "Ağırlık Hesaplama",
     "nav.sertifikalar": "Sertifikalar",
     "nav.haberler": "Haberler",
-    "nav.kariyer": "Kariyer",
     "nav.iletisim": "İletişim",
     "nav.teklifAl": "Teklif Al",
     "nav.selectLanguage": "Dil Seçiniz",
@@ -211,11 +222,13 @@ export const translations = {
   en: {
     // Nav
     "nav.profiller": "Our Profiles",
+    "nav.pencereTalebi": "Window Request",
+    "nav.renkPaleti": "Color Palette",
+    "nav.uretim": "Production",
     "nav.kataloglar": "E-Catalog",
     "nav.hesaplama": "Weight Calculator",
     "nav.sertifikalar": "Certificates",
     "nav.haberler": "News",
-    "nav.kariyer": "Careers",
     "nav.iletisim": "Contact",
     "nav.teklifAl": "Get a Quote",
     "nav.selectLanguage": "Select Language",
@@ -338,11 +351,13 @@ export const translations = {
   de: {
     // Nav
     "nav.profiller": "Unsere Profile",
+    "nav.pencereTalebi": "Fenster-Anfrage",
+    "nav.renkPaleti": "Farbpalette",
+    "nav.uretim": "Produktion",
     "nav.kataloglar": "E-Katalog",
     "nav.hesaplama": "Gewichtsrechner",
     "nav.sertifikalar": "Zertifikate",
     "nav.haberler": "Neuigkeiten",
-    "nav.kariyer": "Karriere",
     "nav.iletisim": "Kontakt",
     "nav.teklifAl": "Angebot anfordern",
     "nav.selectLanguage": "Sprache wählen",
@@ -465,11 +480,13 @@ export const translations = {
   ru: {
     // Nav
     "nav.profiller": "Наши профили",
+    "nav.pencereTalebi": "Запрос окон",
+    "nav.renkPaleti": "Палитра цветов",
+    "nav.uretim": "Производство",
     "nav.kataloglar": "Э-Каталог",
     "nav.hesaplama": "Калькулятор веса",
     "nav.sertifikalar": "Сертификаты",
     "nav.haberler": "Новости",
-    "nav.kariyer": "Карьера",
     "nav.iletisim": "Контакты",
     "nav.teklifAl": "Запросить цену",
     "nav.selectLanguage": "Выберите язык",
@@ -592,11 +609,13 @@ export const translations = {
   fa: {
     // Nav
     "nav.profiller": "پروفیل‌های ما",
+    "nav.pencereTalebi": "سفارش پنجره",
+    "nav.renkPaleti": "پالت رنگ",
+    "nav.uretim": "تولید و کارخانه",
     "nav.kataloglar": "کاتالوگ دیجیتال",
     "nav.hesaplama": "محاسبه وزن",
     "nav.sertifikalar": "گواهینامه‌ها",
     "nav.haberler": "اخبار",
-    "nav.kariyer": "فرصت‌های شغلی",
     "nav.iletisim": "تماس با ما",
     "nav.teklifAl": "درخواست پیش‌فاکتور",
     "nav.selectLanguage": "انتخاب زبان",
@@ -715,6 +734,135 @@ export const translations = {
     "cta.quote": "درخواست فوری پیش‌فاکتور",
     "cta.contact": "تماس با کارشناسان ما",
   },
+
+  ar: {
+    // Nav
+    "nav.profiller": "بروفيلاتنا",
+    "nav.pencereTalebi": "طلب نوافذ",
+    "nav.renkPaleti": "لوحة الألوان",
+    "nav.uretim": "الإنتاج والمصنع",
+    "nav.kataloglar": "الكتالوج الرقمي",
+    "nav.hesaplama": "حاسبة الوزن",
+    "nav.sertifikalar": "الشهادات",
+    "nav.haberler": "الأخبار",
+    "nav.iletisim": "اتصل بنا",
+    "nav.teklifAl": "اطلب عرض سعر",
+    "nav.selectLanguage": "اختر اللغة",
+
+    // Header top
+    "header.address": "حي حريت، شارع د. جميل بينغو رقم 62، 34403 كاغيثانة / إسطنبول",
+    "header.phone": "+90 (212) 224 25 70",
+
+    // Footer
+    "footer.desc": "توريد بروفيلات الألمنيوم بمخزون واسع وتسليم في الموعد المحدد لقطاعات البناء والسيارات والطاقة الشمسية والسكك الحديدية.",
+    "footer.corporate": "عن الشركة",
+    "footer.contact": "معلومات التواصل",
+    "footer.rights": "هلال للألمنيوم. جميع الحقوق محفوظة.",
+
+    // Hero
+    "hero.badge": "شريك الحلول الموثوق منذ عام 1986",
+    "hero.title1": "في الصناعة والعمارة",
+    "hero.title2": "حلول بروفيلات الألمنيوم",
+    "hero.subtitle": "بطاقة بثق سنوية تبلغ 25,000 طن، وأكثر من 9,000 قالب بروفيل، وتصدير إلى 59 دولة في 5 قارات، نضيف الجودة والدقة لمشاريعكم.",
+    "hero.getQuote": "اطلب عرض سعر",
+    "hero.browseCatalogs": "تصفح الكتالوجات",
+    "hero.callNow": "اتصل بنا الآن",
+
+    // Quick Cards
+    "quick.catalogs": "الكتالوج الرقمي",
+    "quick.catalogsSub": "السلاسل المعمارية والصناعية",
+    "quick.calc": "حاسبة الوزن",
+    "quick.calcSub": "حاسبة وزن الألمنيوم والزنك",
+    "quick.certs": "الشهادات",
+    "quick.certsSub": "ISO 9001, CE, QUALICOAT",
+    "quick.quote": "عرض سعر فوري",
+    "quick.quoteSub": "أرسل رسوماتك الهندسية",
+
+    // Stats Banner
+    "stats.certs": "الشهادات",
+    "stats.certsSub": "حصلنا على أكثر من 500 شهادة دولية.",
+    "stats.projects": "المشاريع المنجزة",
+    "stats.projectsSub": "أنجزنا بنجاح أكثر من 1,000 مشروع كبير.",
+    "stats.team": "فريقنا الخبير",
+    "stats.teamSub": "أكثر من 600 موظف متخصص وذو خبرة.",
+    "stats.clients": "عملاؤنا حول العالم",
+    "stats.clientsSub": "نخدم أكثر من 5,000 عميل في جميع أنحاء العالم.",
+
+    // Manufacture Banner
+    "mfg.title": "MANUFACTURE",
+    "mfg.subtitle": "الشركة الرائدة في تركيا لتصنيع أنظمة الألمنيوم المعمارية والصناعية",
+    "mfg.profiles": "+ 9000",
+    "mfg.profilesLabel": "أنواع البروفيلات",
+    "mfg.profilesSub": "قوالب قياسية ومخصصة للمشاريع",
+    "mfg.employees": "+ 250",
+    "mfg.employeesLabel": "موظف",
+    "mfg.employeesSub": "فريق هندسي وإنتاجي متخصص",
+    "mfg.countries": "59 دولة في 5 قارات",
+    "mfg.countriesLabel": "59 دولة في 5 قارات",
+    "mfg.countriesSub": "تصدير إلى أوروبا وأمريكا وآسيا وأفريقيا",
+
+    // How We Do (Extrusion)
+    "how.title": "كيف نعمل",
+    "how.machinery": "أحدث خطوط مكابس البثق العالمية",
+    "how.desc": "نعمل في مصنعنا بأدرنة بأحدث خطوط البثق العالمية لضمان أعلى مستويات الجودة والدقة والكفاءة في كل مرحلة من مراحل الإنتاج.",
+    "how.force": "قوة البثق",
+
+    // We Offer
+    "offer.title": "ما نقدمه",
+    "offer.sub": "حلول البثق والتصنيع",
+    "offer.desc": "نحقق التوازن المثالي بين التكلفة والقيمة في السوق العالمي مع خدمات المعالجة الميكانيكية CNC ومعالجة الأسطح المتقدمة.",
+    "offer.alloys": "سبائك الألمنيوم من الفئة 6000 — ألمنيوم + مغنيسيوم + سيليكون",
+    "offer.machining": "المعالجة الميكانيكية (CNC)",
+    "offer.surface": "معالجة الأسطح",
+    "offer.anodizing": "الأنودة (Anodizing)",
+    "offer.powder": "الطلاء الكهربائي بالبودرة (Powder Coating)",
+
+    // Checkerboard Facilities
+    "fac.badge": "منشآت متكاملة",
+    "fac.title": "منشآتنا الإنتاجية وفق المعايير الدولية",
+    "fac.subtitle": "على مساحة إجمالية 110,000 م² (30,000 م² مغلقة) في المنطقة الصناعية بأدرنة، إنتاج متكامل من البثق حتى الطلاء.",
+    "fac.readMore": "تفاصيل أكثر",
+
+    "fac.extTitle": "خطوط البثق (Extrusion)",
+    "fac.extDesc": "تمتلك هلال للألمنيوم قدرة إنتاجية سنوية تبلغ 25,000 طن مع مكابس بأقطار 5 و6 و7 و8 بوصة لإنتاج بروفيلات معمارية وصناعية بدقة عالية.",
+
+    "fac.cncTitle": "المعالجة الميكانيكية و CNC",
+    "fac.cncDesc": "مراكز تشغيل CNC حديثة ومناشير قص دقيقة مزدوجة وخطوط تجميع العزل الحراري لإنتاج قطع جاهزة للتركيب.",
+
+    "fac.anoTitle": "معالجة الأنودة (Anodizing)",
+    "fac.anoDesc": "منشأة أنودة مؤتمتة بالكامل ومعتمدة من Qualanod بطاقة 16,500 طن سنوياً لتشطيبات مات ولامعة وملونة بمتانة فائقة.",
+
+    "fac.powTitle": "الطلاء الكهربائي بالبودرة (Powder Coating)",
+    "fac.powDesc": "خطوط طلاء عمودية وأفقية معتمدة من Qualicoat و Seaside بطاقة 18,000 طن سنوياً وبجميع ألوان RAL حتى طول 11,500 مم.",
+
+    // Values (Why Hilal)
+    "val.badge": "لماذا هلال للألمنيوم؟",
+    "val.title": "الثقة والجودة والتسليم في الموعد منذ 1986",
+    "val.v1t": "جودة لا تقبل المساومة",
+    "val.v1d": "التزام كامل بمعايير ISO 9001 و CE و QUALANOD و QUALICOAT.",
+    "val.v2t": "تنوع واسع في المنتجات",
+    "val.v2d": "أكثر من 9,000 قالب للبروفيلات القياسية والمعمارية والخاصة.",
+    "val.v3t": "رضا العملاء",
+    "val.v3d": "استشارات هندسية قبل البيع ودعم فني قوي بعد البيع منذ 1986.",
+    "val.v4t": "التسليم في الوقت المحدد",
+    "val.v4d": "سلسلة إمداد موثوقة بفضل المخزون الواسع والشبكة اللوجستية المتكاملة.",
+    "val.v5t": "استشارات فنية مجانية",
+    "val.v5d": "دعم خبير في الرسومات الهندسية وتصميم القوالب واختيار السبائك والألوان.",
+    "val.v6t": "قدرة تخزينية عالية",
+    "val.v6d": "مخزون جاهز للشحن في مركزنا المكون من 9 طوابق في كاغيثانة ومصنع أدرنة.",
+
+    // Sectors
+    "sec.badge": "حلول القطاعات",
+    "sec.title": "بروفيلات ألمنيوم مخصصة لكل قطاع",
+    "sec.subtitle": "خبرة واسعة في الواجهات المعمارية وهياكل الطاقة الشمسية والسيارات والأنظمة الداخلية.",
+    "sec.explore": "استكشف القطاع",
+
+    // CTA
+    "cta.title": "حل الألمنيوم الأمثل لمشروعك القادم",
+    "cta.subtitle": "معكم منذ عام 1986 بفريقنا الهندسي وطاقتنا الإنتاجية البالغة 25,000 طن سنوياً.",
+    "cta.quote": "اطلب عرض سعر الآن",
+    "cta.contact": "تواصل مع فريقنا",
+  },
 } as const;
 
 type TranslationKey = keyof typeof translations.tr;
@@ -743,10 +891,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY) as Language | null;
-      if (saved && (saved === "tr" || saved === "en" || saved === "de" || saved === "ru" || saved === "fa")) {
+      if (saved && (saved === "tr" || saved === "en" || saved === "ar" || saved === "de" || saved === "ru" || saved === "fa")) {
         setLanguageState(saved);
         document.documentElement.lang = saved;
-        document.documentElement.dir = saved === "fa" ? "rtl" : "ltr";
+        document.documentElement.dir = saved === "fa" || saved === "ar" ? "rtl" : "ltr";
       }
     } catch {
       // ignore
@@ -758,7 +906,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(STORAGE_KEY, lang);
       document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+      document.documentElement.dir = lang === "fa" || lang === "ar" ? "rtl" : "ltr";
     } catch {
       // ignore
     }
