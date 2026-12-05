@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Leaf, Download, X, CalendarDays } from "lucide-react";
+import { Leaf, X, CalendarDays } from "lucide-react";
 import { ScrollReveal } from "@/components/site/MotionPrimitives";
 import cbam from "@/assets/cbam-afis.jpg";
 
@@ -55,14 +55,6 @@ export function CbamSection() {
               </div>
             ))}
           </div>
-
-          <a
-            href={cbam}
-            download="hilal-aluminyum-cbam.jpg"
-            className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-[#005A32] px-5 py-3 text-sm font-extrabold text-[#F5C400] transition-transform hover:-translate-y-0.5"
-          >
-            <Download className="h-4 w-4" /> Afişi İndir
-          </a>
         </ScrollReveal>
       </div>
 
