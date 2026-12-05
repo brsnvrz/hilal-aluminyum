@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Award } from "lucide-react";
 import { SiteLayout, PageHero } from "@/components/site/SiteLayout";
+import { ExportAchievements } from "@/components/site/ExportAchievements";
 import { ScrollReveal } from "@/components/site/MotionPrimitives";
 import { CERTIFICATES } from "@/lib/documents";
 
@@ -54,6 +55,7 @@ function Page() {
           </ScrollReveal>
         ))}
       </section>
+      <ExportAchievements />
     </SiteLayout>
   );
 }

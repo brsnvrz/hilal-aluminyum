@@ -31,6 +31,7 @@ import {
   AnimatedCounter,
   LiveLmeTickerCard,
 } from "@/components/site/MotionPrimitives";
+import { ExportAchievements } from "@/components/site/ExportAchievements";
 import { getSectors, getPosts } from "@/lib/api.functions";
 import { useLanguage } from "@/lib/i18n";
 import hero from "@/assets/hero.jpg";
@@ -398,6 +399,8 @@ function Home() {
           ))}
         </div>
       </section>
+
+      <ExportAchievements />
 
       {/* ─── 5. ÖNE ÇIKAN SEKTÖRLER ──────────────────────────────────────────── */}
       <section className="container-x py-14 border-t border-[#DCE7E0]">
