@@ -159,6 +159,7 @@ function Home() {
 
   return (
     <SiteLayout>
+      <HeroCbamVideo />
       {/* ─── 1. HERO BANNER ──────────────────────────────────────────────────── */}
       <section className="container-x pt-6 pb-6">
         <div className="relative overflow-hidden rounded-[28px] bg-forest-gradient text-white shadow-[0_24px_60px_-20px_rgba(0,56,30,0.58)] border border-[#0E7D4A]/45">
@@ -238,9 +239,9 @@ function Home() {
             </div>
 
             {/* Right Visual: Clean Facility Showcase Card (No floating logo balloon) */}
-            <div className="relative flex flex-col items-stretch gap-4 sm:flex-row">
-              <div className="relative min-h-[260px] flex-1 overflow-hidden rounded-3xl border border-white/20 bg-[#002D18]/65 shadow-2xl backdrop-blur">
-                <div className="relative h-full w-full overflow-hidden">
+            <div className="relative flex flex-col items-center gap-5">
+              <div className="relative w-full overflow-hidden rounded-3xl border border-white/20 bg-[#002D18]/65 shadow-2xl backdrop-blur">
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <img
                     src={hero}
                     alt="Hilal Alüminyum Ekstrüzyon ve Profil Stokları"
@@ -250,7 +251,7 @@ function Home() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#002E19]/90 via-[#002E19]/25 to-transparent" />
 
-                  <div className="absolute bottom-3.5 left-4 right-4 flex flex-col items-start gap-2">
+                  <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3">
                     <div>
                       <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#F5C400]">
                         Kağıthane &amp; Edirne OSB Tesisleri
@@ -264,9 +265,6 @@ function Home() {
                     </span>
                   </div>
                 </div>
-              </div>
-              <div className="sm:w-[210px] sm:shrink-0">
-                <HeroCbamVideo />
               </div>
             </div>
           </div>
