@@ -32,6 +32,7 @@ import {
   LiveLmeTickerCard,
 } from "@/components/site/MotionPrimitives";
 import { ExportAchievements } from "@/components/site/ExportAchievements";
+import { CbamSection } from "@/components/site/CbamSection";
 import { getSectors, getPosts } from "@/lib/api.functions";
 import { useLanguage } from "@/lib/i18n";
 import hero from "@/assets/hero.jpg";
@@ -458,6 +459,8 @@ function Home() {
           ))}
         </div>
       </section>
+
+      <CbamSection />
 
       {/* ─── 6. KURUMSAL DEĞERLER ────────────────────────────────────────────── */}
       <section className="bg-white py-14 border-y border-[#DCE7E0]">
