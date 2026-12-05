@@ -13,15 +13,15 @@ export function HeroCbamVideo() {
   return (
     <section className="container-x pt-6">
       <ScrollReveal direction="up">
-        <div className="relative overflow-hidden rounded-[28px] border border-[#0E7D4A]/45 bg-forest-gradient p-3 shadow-[0_24px_60px_-20px_rgba(0,56,30,0.58)] sm:p-4">
+        <div className="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-[28px] border border-[#0E7D4A]/45 bg-forest-gradient p-3 shadow-[0_24px_60px_-20px_rgba(0,56,30,0.58)] sm:max-w-[360px] sm:p-4">
           <div className="pointer-events-none absolute inset-0 bg-blueprint-grid opacity-30" />
 
-          <div className="relative z-10 overflow-hidden rounded-[20px] bg-[#002D18]">
+          <div className="relative z-10 aspect-[9/16] w-full overflow-hidden rounded-[20px] bg-[#002D18]">
             <video
               ref={ref}
               src="/video/cbam-hilal.mp4"
               poster="/video/cbam-hilal-poster.jpg"
-              className="pointer-events-none block h-[320px] w-full select-none object-fill sm:h-[460px] lg:h-[520px]"
+              className="pointer-events-none block h-full w-full select-none object-cover"
               autoPlay
               muted
               loop
